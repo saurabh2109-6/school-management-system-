@@ -11,9 +11,12 @@ def studenthome(req):
         if req.session['studentid']!=None:
              studentid = req.session['studentid']
              Student = student.objects.get(emailaddress=studentid)
-             at = Attendance.objects.get(sid=Student.id,created_date=datetime.date.today())
+             # Use filter().first() to avoid DoesNotExist error if no attendance today
+             at = Attendance.objects.filter(sid=Student.id,created_date=datetime.date.today()).first()
              slm=StudyMaterial.objects.filter(tclass=Student.sclass).count()
-             tname=Teacher.objects.get(tclass=Student.sclass)
+             # Use filter().first() to handle cases with no teacher assigned to the class
+             teacher_obj = Teacher.objects.filter(tclass=Student.sclass).first()
+             tname = teacher_obj.name if teacher_obj else "Not Assigned"
              return render(req,'studenthome.html',{'studentid':studentid,'Student':Student,'at':at,'slm':slm,'tname':tname})
     except KeyError:
         return redirect('login')

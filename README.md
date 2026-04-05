@@ -18,6 +18,24 @@ A premium, modern, and fully responsive **School Management System** built with 
 
 ---
 
+## 🔐 Backend & Portals Showcase
+
+The system features three distinct portals, each with a specialized dashboard maintaining the premium design language.
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin_dashboard.png)
+*Centralized management for students, teachers, classes, and site-wide notifications.*
+
+### Teacher Portal
+![Teacher Portal](screenshots/teacher_portal.png)
+*Faculty interface for tracking attendance, managing study materials, and updating profiles.*
+
+### Student Portal
+![Student Portal](screenshots/student_portal.png)
+*Personalized learner dashboard for accessing academic resources and monitoring daily attendance.*
+
+---
+
 ## 🛠️ Backend Architecture & Explanations
 
 The project is structured using a **multi-app architecture** to ensure modularity and scalability.
