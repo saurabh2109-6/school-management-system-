@@ -1,0 +1,238 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Seth AnandRam</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css'%}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="{% static 'css/aos.css'%}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="container-fluid p-0 m-0">
+        <div class="row top-contact-bar align-items-center px-4 m-0">
+            <div class="col-sm-3"><i class="fa-solid fa-phone"></i> <small>9044554046, 9044554045</small></div>
+            <div class="col-sm-3"><i class="fa-solid fa-envelope"></i> admission.sadhucampus@jaipuria.school</div>
+            <div class="col-sm-1">
+                <a href="{% url 'login' %}"> <input type="button" value="ERP LOGIN" class="form-check text-light bg-danger btn "></a>
+
+            </div>
+            <div class="col-sm-5">
+                <!--social media icon-->
+                <ul class="smit text-end">
+                    <li><i class="fa-brands fa-facebook"></i></li>
+                    <li><i class="fa-brands fa-instagram"></i></li>
+                    <li><i class="fa-brands fa-twitter"></i></li>
+                    <li><i class="fa-brands fa-google"></i></li>
+                </ul>
+
+            </div>
+        </div>
+        <!-- navbar star  -->
+        <!-- Logo & Navbar -->
+        <div class="row sticky-top m-0 shadow-sm align-items-center py-2">
+            <div class="col-lg-3 text-center text-lg-start ps-lg-5">
+                <a href="{% url 'home' %}">
+                    <img src="{% static 'images/sclogo1.png' %}" class="img-fluid" width="220" alt="Logo">
+                </a>
+            </div>
+            <div class="col-lg-9">
+                <nav class="navbar navbar-expand-lg w-100 p-0" id="customNavbar">
+                    <div class="container-fluid">
+                        <!-- Hamburger menu for smaller screens -->
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                            aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <!-- Navbar links -->
+                        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                            <ul class="navbar-nav fw-semibold">
+                                <li class="nav-item">
+                                    <a class="nav-link text-center active" href="{% url 'home' %}">HOME</a>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link text-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        ABOUT US
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                        <li><a class="dropdown-item" href="{% url 'mission' %}">Mission & Vision</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'about' %}">About School</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'founder' %}">Founder Message</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'chairman' %}">Chairman Message</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'principle' %}">Principle Message</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'schoolmgmt' %}">School Management Team</a></li>
+                                        <li><a class="dropdown-item" href="#">Group & Institutions</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-center" href="{% url 'academics' %}">ACADEMICS</a>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link text-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                       FACILITIES
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                        <li><a class="dropdown-item" href="{% url 'transpoart'%}">Transpoart</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'medical' %}">Medical Room</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'smartclass' %}">Smart Class</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'facilities' %}">Other Facilities</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link text-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                       ADMISSION
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                        <li><a class="dropdown-item" href="{% url 'admissionpro'%}">Admission Procedure</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'downloadpro' %}">Download Prospectus</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'rulesregu' %}">Rules & Regulations</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'feestructure' %}">Fee Structure</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link text-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                       MEDIA
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                        <li><a class="dropdown-item" href="{% url 'newevent' %}">News Events</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'gallery' %}">Gallery</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-center" href="{% url 'career' %}">CAREER</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-center" href="{% url 'contact' %}">CONTACT US</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <!-- navbar end  -->
+        <!--this is container-->
+        {% block main %}
+        <!-- <h1>hiii</h1> -->
+        {% endblock %}
+
+        <!-- footer start  -->
+        <section>
+            <div class="row m-0"> <!-- Removed margin from the row -->
+                <div class="col-sm-12 p-0"> 
+                    <!-- Removed shape image for a cleaner modern footer edge -->
+                </div>
+                <footer class="custom-footer">
+                    <div class="container">
+                        <div class="row text-md-left">
+                             <!-- Logo and Description Column -->
+                             <div class="col-md-4  text-center">
+                                <img src="{% static 'images/sclogo1.png' %}" alt="Jaipuria School Logo"
+                                    class="img-fluid footer-logo ">
+                                <p class="small footer-description">
+                                    Seth Anandram Jaipuria School, Sadhu Campus – Barabanki, follows the motto ‘Empower,
+                                    Enthuse and Excel’ by sparking the students’ curiosity and enthusing and empowering
+                                    them with knowledge to excel in all aspects of school education. We create life-long
+                                    learners.
+                                </p>
+                                <!-- Social Media Links -->
+                                <div>
+                                    <a href="#"><i class="fab fa-facebook fa-lg mr-3"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin fa-lg mr-3"></i></a>
+                                    <a href="#"><i class="fab fa-instagram fa-lg mr-3"></i></a>
+                                    <a href="#"><i class="fab fa-youtube fa-lg"></i></a>
+                                </div>
+                            </div>
+        
+                            <!-- Quick Links Column 1 -->
+                            <div class="col-md-2">
+                                <h5 class="font-weight-bold uline w-50 pb-2">Quick Links</h5>
+                                <ul class="list-unstyled footer-links pt-2">
+                                    <li><a href="#">Student/Parent Portal</a></li>
+                                    <li><a href="#">Group Magazine</a></li>
+                                    <li><a href="#">Our Team</a></li>
+                                    <li><a href="#">Blogs</a></li>
+                                    <li><a href="#">News & Events</a></li>
+                                    <li><a href="#">CBSE Appendix-IX</a></li>
+                                </ul>
+                            </div>
+        
+                            <!-- Important Links Column -->
+                            <div class="col-md-2">
+                                <h5 class="font-weight-bold uline pb-2">Important Links</h5>
+                                <ul class="list-unstyled footer-links pt-2">
+                                    <li><a href="#">Transfer Certificate</a></li>
+                                    <li><a href="#">Career Counselling</a></li>
+                                    <li><a href="#">Pay Fee Online</a></li>
+                                    <li><a href="#">Mandatory Public Disclosure</a></li>
+                                    <li><a href="#">Career</a></li>
+                                </ul>
+                            </div>
+        
+                           
+                            <!-- Quick Links Column 2 -->
+                            <div class="col-md-2 ">
+                                <h5 class="font-weight-bold uline w-50 pb-2">Quick Links</h5>
+                                <ul class="list-unstyled footer-links pt-2">
+                                    <li><a href="#">About School</a></li>
+                                    <li><a href="#">Campus Overview</a></li>
+                                    <li><a href="#">Contact Us</a></li>
+                                    <li><a href="#">Group Magazine</a></li>
+                                    <li><a href="#">Group & Institutions</a></li>
+                                </ul>
+                            </div>
+        
+                            <!-- Contact Us Column -->
+                            <div class="col-md-2 ">
+                                <h5 class="font-weight-bold uline w-50 pb-2">Contact Us</h5>
+                                <ul class="list-unstyled footer-contact pt-2 " style="font-size: 13px;">
+                                    <li><i class="fas fa-map-marker-alt"></i> Seth Anandram Jaipuria School, Sadhu
+                                        Campus, Barabanki: Village -Jhansapurwa,
+                                        Post-Madanpur,Tehsil-Fatehpur,
+                                        Barabanki Pincode-225305</li>
+                                    <li><i class="fas fa-envelope"></i> sajsko@jaipuria.edu.in</li>
+                                    <li><i class="fas fa-phone"></i> 9044554046, 9044554045</li>
+                                    <li><i class="fas fa-mobile-alt"></i> Online Admissions: 9580508910, 9721081098</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        
+            <!-- footer end  -->
+            <div class="row m-0">
+                <div class="col-sm-12 text-center" style="background-color: var(--dark-bg); border-top: 1px solid rgba(255,255,255,0.05);">
+                    <h5 class="p-4 m-0 text-light fn-sen" style="font-size: 0.9rem; opacity: 0.8;"> &copy;Copyright ALL Right Reserved || Designed By Saurabh Chakarvarti</h5>
+                </div>
+            </div>
+        </section>
+        
+    </div>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="{% static 'js/aos.js' %}"></script>
+    <script>
+      AOS.init();
+    </script>
+</body>
+<script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+
+</html>

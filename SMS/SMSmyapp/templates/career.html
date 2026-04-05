@@ -1,0 +1,235 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block main %}
+<!-- Include AOS library -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<style>
+    .fs-0 {
+        font-size: 70px;
+        font-weight: 800;
+        color: #CF593B;
+        border-left: 8px solid #CF593B;
+        padding-left: 20px;
+    }
+
+    @media only screen and (max-width:600px) {
+        .fs-0 {
+            font-size: 40px;
+            padding-left: 10px;
+        }
+    }
+
+    .fa-regular {
+        padding-right: 10px;
+        color: #CF593B;
+        font-size: 25px;
+    }
+
+    .job-listings a {
+        display: block;
+        padding: 12px 15px;
+        border-bottom: 1px solid #ddd;
+        color: #007bff;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .job-listings a:hover {
+        background-color: #f0f0f0;
+        text-decoration: underline;
+    }
+
+    .career-form {
+        background-color: #f9f9f9;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .career-form input,
+    .career-form textarea {
+        margin-bottom: 15px;
+        padding: 12px;
+        font-size: 16px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+    }
+
+    .career-form input[type="file"] {
+        padding: 0;
+    }
+
+    .submit-btn {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        font-size: 18px;
+        width: 100%;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .submit-btn:hover {
+        background-color: #0056b3;
+    }
+
+    .container {
+        margin-top: 50px;
+    }
+
+    h1 {
+        font-size: 36px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        font-size: 20px;
+        color: #6c757d;
+        font-weight: normal;
+        margin-bottom: 30px;
+    }
+
+    .row.mt-4 {
+        margin-top: 30px;
+    }
+
+    .job-listings {
+        margin-top: 20px;
+    }
+
+    .career-form h4 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        color: #CF593B;
+    }
+
+    .job-listings div {
+        padding: 15px 0;
+        font-size: 16px;
+        color: #333;
+    }
+
+    .job-listings div span {
+        display: block;
+        padding: 10px;
+        background-color: #f8f9fa;
+        border-radius: 4px;
+        margin-top: 10px;
+    }
+</style>
+
+<script>
+    AOS.init();
+</script>
+
+<div class="container">
+    <div class="row mt-5">
+        <div class="col-sm-12">
+            <h1 class="fs-0 fn-sen ps-5" data-aos="fade-right" data-aos-offset="500" data-aos-delay="400"
+                data-aos-duration="600">CAREER</h1>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- Job Listings Section -->
+        <div class="col-md-8">
+            <h2 data-aos="fade-up" data-aos-duration="800">Current <strong>Openings</strong></h2>
+            <div class="job-listings">
+                <!-- TGT Dropdown -->
+                <a href="#collapseTGT" data-bs-toggle="collapse" data-aos="fade-up" data-aos-delay="200">TGT</a>
+                <div id="collapseTGT" class="collapse" data-aos="fade-up" data-aos-delay="400">
+                    <span>English, Hindi, Math, Science, SST, Sanskrit, French, German, Computers (Post Graduate/Graduate with B.Ed. Minimum 5 years experience)</span>
+                </div>
+
+                <!-- PRT Dropdown -->
+                <a href="#collapsePRT" data-bs-toggle="collapse" data-aos="fade-up" data-aos-delay="300">PRT - All Subject</a>
+                <div id="collapsePRT" class="collapse" data-aos="fade-up" data-aos-delay="500">
+                    <span>All subjects required for Primary Teaching with B.Ed. qualification and minimum 3 years experience.</span>
+                </div>
+
+                <!-- Pre-Primary Teacher Dropdown -->
+                <a href="#collapsePrePrimary" data-bs-toggle="collapse" data-aos="fade-up" data-aos-delay="400">PRE-PRIMARY TEACHER</a>
+                <div id="collapsePrePrimary" class="collapse" data-aos="fade-up" data-aos-delay="600">
+                    <span>Experienced in early childhood education, Montessori or equivalent certification preferred.</span>
+                </div>
+
+                <!-- Academic Coordinator Dropdown -->
+                <a href="#collapseCoordinator" data-bs-toggle="collapse" data-aos="fade-up" data-aos-delay="500">ACADEMIC COORDINATOR</a>
+                <div id="collapseCoordinator" class="collapse" data-aos="fade-up" data-aos-delay="700">
+                    <span>Responsible for coordinating academic activities and curriculum across all grades. Minimum 5 years experience.</span>
+                </div>
+
+                <!-- Physical Education Dropdown -->
+                <a href="#collapsePhysicalEdu" data-bs-toggle="collapse" data-aos="fade-up" data-aos-delay="600">PHYSICAL EDU. & ACTIVITY TEACHERS</a>
+                <div id="collapsePhysicalEdu" class="collapse" data-aos="fade-up" data-aos-delay="800">
+                    <span>Physical Education teacher with experience in organizing sports and extracurricular activities.</span>
+                </div>
+
+                <!-- Transport In-Charge Dropdown -->
+                <a href="#collapseTransport" data-bs-toggle="collapse" data-aos="fade-up" data-aos-delay="700">TRANSPORT IN - CHARGE</a>
+                <div id="collapseTransport" class="collapse" data-aos="fade-up" data-aos-delay="900">
+                    <span>Responsible for managing the school transportation system. Experience required in transportation management.</span>
+                </div>
+
+                <!-- IT Executive Dropdown -->
+                <a href="#collapseIT" data-bs-toggle="collapse" data-aos="fade-up" data-aos-delay="800">IT EXECUTIVE</a>
+                <div id="collapseIT" class="collapse" data-aos="fade-up" data-aos-delay="1000">
+                    <span>IT executive with experience in managing school IT infrastructure and systems.</span>
+                </div>
+
+                <!-- Admission Counsellor Dropdown -->
+                <a href="#collapseAdmission" data-bs-toggle="collapse" data-aos="fade-up" data-aos-delay="900">ADMISSION COUNSELLOR</a>
+                <div id="collapseAdmission" class="collapse" data-aos="fade-up" data-aos-delay="1100">
+                    <span>Handles inquiries related to student admissions. Proficiency in English and communication is required.</span>
+                </div>
+
+                <!-- Accountant Dropdown -->
+                <a href="#collapseAccountant" data-bs-toggle="collapse" data-aos="fade-up" data-aos-delay="1000">ACCOUNTANT & SCHOOL ADMINISTRATOR</a>
+                <div id="collapseAccountant" class="collapse" data-aos="fade-up" data-aos-delay="1200">
+                    <span>Manages school accounts and administration, with proficiency in accounting software. 5 years experience preferred.</span>
+                </div>
+
+                <!-- Marketing Officer Dropdown -->
+                <a href="#collapseMarketing" data-bs-toggle="collapse" data-aos="fade-up" data-aos-delay="1100">MARKETING OFFICER</a>
+                <div id="collapseMarketing" class="collapse" data-aos="fade-up" data-aos-delay="1300">
+                    <span>Experienced in marketing and promotion strategies to enhance school visibility.</span>
+                </div>
+
+                <!-- Receptionist Dropdown -->
+                <a href="#collapseReceptionist" data-bs-toggle="collapse" data-aos="fade-up" data-aos-delay="1200">RECEPTIONIST / FRONT DESK</a>
+                <div id="collapseReceptionist" class="collapse" data-aos="fade-up" data-aos-delay="1400">
+                    <span>Responsible for front desk activities, managing visitor flow and communications. Prior experience preferred.</span>
+                </div>
+
+                <!-- Salary Note -->
+                <a href="#collapseSalary" data-bs-toggle="collapse" data-aos="fade-up" data-aos-delay="1300">SALARY WILL BE NO BAR FOR DESERVING CANDIDATES</a>
+                <div id="collapseSalary" class="collapse" data-aos="fade-up" data-aos-delay="1500">
+                    <span>Competitive salary packages will be offered based on experience and qualifications.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Career Form Section -->
+        <div class="col-md-4">
+            <div class="career-form" data-aos="fade-left" data-aos-duration="800">
+                <h4>Career Form</h4>
+                <form action="#" method="post">
+                    <input type="text" class="form-control" placeholder="Name *" required>
+                    <input type="text" class="form-control" placeholder="Post Name *" required>
+                    <input type="tel" class="form-control" placeholder="Mobile Number *" required>
+                    <input type="email" class="form-control" placeholder="E-mail ID *" required>
+                    <input type="text" class="form-control" placeholder="City" required>
+                    <textarea class="form-control" placeholder="Copy/Paste your resume here" rows="3" required></textarea>
+                    <input type="file" class="form-control" required>
+                    <button type="submit" class="submit-btn mt-3">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

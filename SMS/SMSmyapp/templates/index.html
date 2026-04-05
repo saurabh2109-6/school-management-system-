@@ -1,0 +1,258 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block main %}        <!-- slider  start  -->
+        <div class="row m-0 p-0">
+            <div class="col-sm-12 p-0">
+                <div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel"
+                    data-bs-interval="2700">
+                    <div class="carousel-inner h-100 ">
+                        <div class="carousel-item active h-100">
+                            <div class="slider-background h-100"
+                                style="background-image: url('{% static 'images/banner3.jpg' %}');">
+                                <div class="container h-100 d-flex align-items-center justify-content-end">
+                                    <div class="col-md-9 col-lg-7 mt-5">
+                                        <div class="glass-panel text-end pe-4" data-aos="fade-left">
+                                            <h3 class="fw-bold m-0" style="font-family: var(--font-heading); font-size: 3.2rem; line-height: 1.1; color: var(--dark-bg); letter-spacing: -2px;">
+                                                <span class="text-gradient d-block mb-3">SETH ANANDRAM JAIPURIA SCHOOL</span>
+                                                <span style="font-size: 1.8rem; font-weight: 500; opacity: 0.95; color: var(--dark-bg); letter-spacing: 0;">Sadhu Campus - Barabanki</span>
+                                            </h3>
+                                            <p class="mt-4 mb-0" style="font-size: 1.2rem; font-family: var(--font-body); opacity: 0.8; color: var(--text-main);">Empowering minds for a dynamic future.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item h-100">
+                            <div class="slider-background h-100"
+                                style="background-image: url('{% static 'images/banner2.jpg' %}');">
+                            </div>
+                        </div>
+                        <div class="carousel-item h-100">
+                            <div class="slider-background h-100"
+                                style="background-image: url('{% static 'images/banner1-1.jpg' %}');">
+                            </div>
+                        </div>
+                    </div>
+                    <a class="carousel-control-prev" href="#carouselExampleFade" role="button" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="sr-only">Previous</span>
+                    </a>
+                    <a class="carousel-control-next" href="#carouselExampleFade" role="button" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="sr-only">Next</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- slider end  -->
+         <!-- notifications start  -->
+         <div class="notifications-bar container-fluid px-0">
+             <div class="container d-flex align-items-center position-relative">
+                 <div class="notifications-label" data-aos="fade-right">
+                     <i class="fas fa-bell me-2"></i> Notifications
+                 </div>
+                 <div class="ticker-wrap flex-grow-1" style="background-color: transparent !important; padding: 0;">
+                     <div class="ticker">
+                         {% for e in noti %}
+                         <div class="ticker-item modern-badge mx-3">
+                             <img src="{% static 'images/new-star.gif' %}" height="22" alt="New">
+                             <a href="{{e.doc.url}}" target="_blank" style="color: #f1f5f9; font-weight: 500;">{{e.text}}</a>
+                         </div>
+                         {% endfor %}
+                     </div>
+                 </div>
+             </div>
+         </div>
+         <!-- notification end  -->
+        <!-- School intro start  -->
+        <section class="bg-soft-gradient py-5">
+            <div class="container py-4">
+                <div class="row align-items-center mb-5 pb-4">
+                    <div class="col-sm-12 text-center mb-5">
+                        <div data-aos="fade-up" data-aos-offset="100">
+                            <h1 class="p-4 fw-bolder" style="font-family: var(--font-heading); font-size: 3.5rem; letter-spacing: -1.5px; color: var(--dark-bg); line-height: 1.3;">
+                                Welcome to <br><span class="text-gradient">Seth Anandram Jaipuria School</span>
+                            </h1>
+                            <div class="blue-underline mx-auto mb-4" style="width: 80px; height: 5px; border-radius: 3px;"></div>
+                            <p class="text-muted fs-4">Sadhu Campus - Barabanki</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right" data-aos-offset="200" data-aos-easing="ease-in-sine">
+                        <div class="floating-card h-100">
+                            <h4 class="text-gradient fw-bold mb-4" style="font-family: var(--font-heading); font-size: 1.6rem;">Empower, Enthuse and Excel</h4>
+                            <p class="fs-5 text-muted" style="line-height: 1.9;">
+                                We are committed to providing quality education and teaching every child the
+                                necessary values to guide them through the journey of life. <strong class="text-dark">The school endows education for LIFE!</strong> 
+                                Our prime mission is to create opportunities through a stimulating, safe,
+                                collaborative, and supportive environment that helps students attain personal mastery,
+                                team spirit, and academic excellence.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 p-lg-4" data-aos="zoom-in" data-aos-offset="200" data-aos-duration="700">
+                        <div class="overflow-hidden rounded-image" style="box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15);">
+                            <img src="{% static 'images/banner3.jpg' %}" alt="Campus View" class="img-fluid img-hover-scale w-100">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-5 pt-4">
+                    <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-offset="250">
+                        <div class="floating-card h-100 d-flex flex-column p-4">
+                            <div class="overflow-hidden rounded-image mb-4" style="border-radius: 16px; box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1);">
+                                <img src="{% static 'images/pri-primary.png' %}" class="img-fluid img-hover-scale w-100" alt="Pre-Primary">
+                            </div>
+                            <h3 class="fw-bold fs-3 mb-4 mt-2" style="font-family: var(--font-heading); color: var(--dark-bg);">
+                                <span style="display:inline-block; width:35px; height:4px; background:var(--primary-color); vertical-align:middle; margin-right:15px; border-radius: 2px;"></span>
+                                PRE-PRIMARY & PRIMARY
+                            </h3>
+                            <p class="fs-5 text-muted flex-grow-1" style="line-height: 1.7;">The goal of education is not to increase the amount of knowledge but to
+                                create the possibilities for a child to invent and discover, to create individuals who are
+                                capable of doing.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-offset="300" data-aos-delay="100">
+                        <div class="floating-card h-100 d-flex flex-column p-4">
+                            <div class="overflow-hidden rounded-image mb-4" style="border-radius: 16px; box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1);">
+                                <img src="{% static 'images/midleclass.png' %}" class="img-fluid img-hover-scale w-100" alt="Middle School">
+                            </div>
+                            <h3 class="fw-bold fs-3 mb-4 mt-2" style="font-family: var(--font-heading); color: var(--dark-bg);">
+                                <span style="display:inline-block; width:35px; height:4px; background:var(--primary-color); vertical-align:middle; margin-right:15px; border-radius: 2px;"></span>
+                                MIDDLE SCHOOL
+                            </h3>
+                            <p class="fs-5 text-muted flex-grow-1" style="line-height: 1.7;">
+                                Student-centered teaching strategies focus instruction on the needs, preferences, and
+                                interests of the learner. Teachers act as facilitators of the learning process.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- school into end  -->
+         <!-- learning journy  -->
+         <section>
+            <div class="container-fluid learning-journey" >
+                <div data-aos="fade-right" data-aos-offset="200">
+                    <h1 class="journey-header"><span class="p-1" style="border-bottom: 5px solid var(--primary-color);">THE LEARNING</span> <span style="color: var(--primary-color);">JOURNEY</span></h1>
+                </div>
+                <div class="row">
+                    <div class="col-md-1 p-5"></div>
+                <div class="col-md-10" data-aos="fade-right"  data-aos-offset="400"> <p class="journey-description pt-5">
+                Education at Seth Anandram Jaipuria School is a transformative journey. It begins with students learning the concepts and 
+                developing a deep understanding of their significance. Having understood, the students set out to explore by applying 
+                their knowledge in a practical manner. They develop skills to create, perform, and accomplish accolades.
+            </p></div>
+        
+                </div>
+                <div class="row text-center ">
+                    <div class="col-md-1"></div>
+                    <div class="col-md-2 journey-step" data-aos="zoom-in" data-aos-offset="400">
+                        <img src="{% static 'images/learn.jpg' %}" alt="Learn" class="img img-fluid">
+                        <h4>LEARN</h4>
+                        <!-- <p>Description for Learn.</p> -->
+                    </div>
+                    <div class="col-md-2 journey-step" data-aos="zoom-in" data-aos-offset="410">
+                        <img src="{% static 'images/understand.jpg' %}" alt="Understand">
+                        <h4>UNDERSTAND</h4>
+                        <!-- <p>Description for Understand.</p> -->
+                    </div>
+                    <div class="col-md-2  journey-step" data-aos="zoom-in" data-aos-offset="420">
+                        <img src="{% static 'images/explore.jpg' %}" alt="Explore">
+                        <h4>EXPLORE</h4>
+                        <!-- <p>Description for Explore.</p> -->
+                    </div>
+                    <div class="col-md-2  journey-step" data-aos="zoom-in" data-aos-offset="430">
+                        <img src="{% static 'images/create.jpg' %}" alt="Create">
+                        <h4>CREATE</h4>
+                        <!-- <p>Description for Create.</p> -->
+                    </div>
+                    <div class="col-md-2  journey-step" data-aos="zoom-in" data-aos-offset="440">
+                        <img src="{% static 'images/accomplish.jpg' %}" alt="Accomplish">
+                        <h4>ACCOMPLISH</h4>
+                        <!-- <p>Description for Accomplish.</p> -->
+                    </div>
+                </div>
+            </div>
+        
+         </section>
+         <!-- learning journy end  -->
+        <!-- unique features  -->
+        <section class="w-100 bg-premium-dark py-5">
+            <div class="container py-4">
+                <div class="row">
+                    <div class="col-12 text-center mb-5 pt-4" data-aos="fade-up" data-aos-offset="150">
+                        <h2 class="font-weight-bold fs-1 text-light" style="font-family: var(--font-heading); letter-spacing: -1px;">
+                            <span class="text-gradient">EDUCATION THAT</span> PREPARES YOU FOR THE FUTURE
+                        </h2>
+                        <div class="blue-underline mx-auto" style="background: linear-gradient(90deg, var(--primary-color), #f79d85); height: 5px; border-radius: 3px; border: none; width: 120px;"></div>
+                    </div>
+                </div>
+                <div class="row align-items-center">
+
+                    <div class="col-md-6 pb-5" >
+                        <p class="lead mb-4 fn-sen fs-4" data-aos="fade-up" data-aos-offset="220">
+                            Beyond academic rigour, the school prepares children to confidently move up into higher
+                            learning, choose a specialty that matches their aptitude, develop global perspective, and be
+                            on the path to success.
+                        </p>
+                        <div class="feature-item d-flex align-items-start mb-3">
+                            <div class="icon-box mr-3" data-aos="fade-up" data-aos-offset="230">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <div data-aos="fade-up" data-aos-offset="230">
+                                <h5 class="font-weight-bold ps-5 fs-5">Crack CUET Exam Confidently</h5>
+                                <p class="text-muted ps-5">CUET preparatory classes to help children crack the entrance
+                                    exam to college education.</p>
+                                <a href="#" class="ps-5">Know More...</a>
+                            </div>
+                        </div>
+                        <div class="feature-item d-flex align-items-start mb-3" data-aos="fade-up" data-aos-offset="240">
+                            <div class="icon-box mr-3">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-weight-bold ps-5 fs-5">Get Career Counselling</h5>
+                                <p class="text-muted ps-5">Career counsellors guide children in making prudent career
+                                    choices.</p>
+                                <a href="#" class="ps-5">Know More...</a>
+                            </div>
+                        </div>
+                        <div class="feature-item d-flex align-items-start mb-3" data-aos="fade-up" data-aos-offset="250">
+                            <div class="icon-box mr-3">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-weight-bold ps-5 fs-5">Develop Global Perspective</h5>
+                                <p class="text-muted ps-5">Global collaborations and internationalism programmes to
+                                    build a global perspective.</p>
+                                <a href="#" class="ps-5">Know More...</a>
+                            </div>
+                        </div>
+                        <div class="feature-item d-flex align-items-start mb-3" data-aos="fade-up" data-aos-offset="260">
+                            <div class="icon-box mr-3">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-weight-bold ps-5 fs-5">Get Industry Exposure</h5>
+                                <p class="text-muted ps-5">An active industry-academia interface helps students get
+                                    industry exposure.</p>
+                                <a href="#" class="ps-5">Know More...</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-5 p-5" data-aos="zoom-in" data-aos-offset="300" data-aos-easing="500" data-aos-duration="1400">
+                        <img src="{% static 'images/boy1.jpg' %}" alt="Education Image" class="img-fluid rounded-image">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Font Awesome for icons -->
+            <!-- <script src="https://kit.fontawesome.com/a076d05399.js"></script> -->
+
+        </section>
+        <!-- unique features end  -->
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+
+{% block main %}
+
+<style>
+    /* Profile image styling */
+    .profile-img {
+        /* border-radius: 50%;? */
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .profile-img:hover {
+        transform: scale(1.05);
+    }
+
+    /* Form section styling */
+    .form-section {
+        background-color: #f9f9f9;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-top: 30px;
+    }
+
+    /* Input and label styling */
+    label {
+        font-weight: bold;
+        color: #00B4D8;
+    }
+
+    .form-control {
+        border: 1px solid #00B4D8;
+        border-radius: 8px;
+        transition: border-color 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: #00B4D8;
+        box-shadow: 0 0 5px rgba(0, 180, 216, 0.5);
+    }
+
+    /* Submit button styling */
+    .btn-success {
+        background-color: #00B4D8;
+        border-color: #00B4D8;
+        font-size: 18px;
+        padding: 10px 20px;
+        border-radius: 50px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-success:hover {
+        background-color: #0096C7;
+        box-shadow: 0 5px 15px rgba(0, 180, 216, 0.4);
+    }
+
+</style>
+
+<div class="row">
+    <div class="col-sm-8 mx-auto form-section">
+        <h1 class="text-center" style="color: #00B4D8;">Student Profile</h1>
+
+        <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-sm-4 mx-auto mt-5 text-center">
+                    {% if st.pic %}
+                    <img src="{{st.pic.url}}" class="img-fluid profile-img" height="500" width="200" alt="Student Image">
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="row fs-4 mt-5">
+                <div class="col-md-6">
+                    <label for="n" class="form-label">Roll No</label>
+                    <input type="text" name="rollno" id="n" value="{{st.rollno}}" class="form-control" readonly>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <label for="f" class="form-label">Name</label>
+                    <input type="text" name="name" id="fn" value="{{st.name}}" class="form-control">
+                </div>
+            </div>
+
+            <div class="row fs-4 mt-5">
+                <div class="col-md-6">
+                    <label for="n" class="form-label">Father's Name</label>
+                    <input type="text" name="fname" id="n" value="{{st.fname}}" class="form-control">
+                </div>
+                <div class="col-md-6 mb-4">
+                    <label for="f" class="form-label">Mother's Name</label>
+                    <input type="text" name="ename" id="f" value="{{st.ename}}" class="form-control">
+                </div>
+            </div>
+
+            <div class="row fs-4 mt-4">
+                <div class="col-md-6 mb-4">
+                    <label for="g" class="form-label">Gender</label>
+                    <input type="text" name="gender" id="g" value="{{st.gender}}" class="form-control">
+                </div>
+                <div class="col-md-6 mb-4">
+                    <label for="dob" class="form-label">Date Of Birth</label>
+                    <input type="date" name="dob" id="dob" value="{{st.dob}}" class="form-control">
+                </div>
+            </div>
+
+            <div class="row fs-4 mt-4">
+                <div class="col-md-6 mb-4">
+                    <label for="cn" class="form-label">Contact No</label>
+                    <input type="text" name="contactno" id="cn" value="{{st.contactno}}" class="form-control">
+                </div>
+                <div class="col-md-6 mb-4">
+                    <label for="e" class="form-label">Email Address</label>
+                    <input type="text" name="emailaddress" id="e" value="{{st.emailaddress}}" class="form-control">
+                </div>
+            </div>
+
+            <div class="row fs-4 mt-4">
+                <div class="col-md-12 mb-4">
+                    <label for="A" class="form-label">Address</label>
+                    <textarea name="address" id="A" class="form-control">{{st.address}}</textarea>
+                </div>
+            </div>
+
+            <div class="row fs-4 mt-4">
+                <div class="col-md-6 mb-4">
+                    <label for="sal" class="form-label">Password</label>
+                    <input type="text" name="password" id="sal" value="{{st.password}}" class="form-control">
+                </div>
+                <div class="col-md-6 mb-4">
+                    <label for="sal" class="form-label">Student Class</label>
+                    <input type="text" name="sclass" id="sal" value="{{st.sclass}}" class="form-control">
+                </div>
+            </div>
+
+            <div class="row fs-4 mt-4">
+                <div class="col-md-6 mb-4">
+                    <label for="duefees" class="form-label">Due Fees</label>
+                    <input type="text" name="duefees" id="duefees" value="{{st.duefees}}" class="form-control">
+                </div>
+                <div class="col-md-6 mb-4">
+                    <label for="feepaid" class="form-label">Paid Fees</label>
+                    <input type="text" name="feepaid" id="feepaid" value="{{st.feepaid}}" class="form-control">
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-success mt-4 w-50">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

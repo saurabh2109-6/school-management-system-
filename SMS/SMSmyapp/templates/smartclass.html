@@ -1,0 +1,96 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block main %}
+
+<style>
+    .fs-0 {
+        font-size: 70px;
+        font-weight: 800;
+        color: #CF593B;
+        border-left: 8px solid #CF593B;
+    }
+
+    @media only screen and (max-width:600px) {
+        .fs-0 {
+            font-size: 40px;
+        }
+    }
+
+    .fa-regular {
+        padding-right: 10px;
+        color: #CF593B;
+        font-size: 25px;
+    }
+
+    .rounded-image {
+        border-radius: 20px;
+        border: 4px solid #fff;
+    }
+
+    .feature-card {
+        background: #f8fafc;
+        border-radius: 12px;
+        border: 1px solid rgba(0,0,0,0.05);
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0">
+            <h1 class="fs-0 fn-sen ps-4 mb-4" data-aos="fade-right">
+                SMART<span class="text-dark"> CLASS</span>
+            </h1>
+            <h3 class="fn-sen fw-bold text-dark mb-4" data-aos="fade-up" data-aos-delay="200">
+                Revolutionizing Classrooms with Technology
+            </h3>
+            <p class="fn-sen fs-5 text-muted mb-4" data-aos="fade-up" data-aos-delay="300">
+                At Seth Anandram Jaipuria School, we embrace the future of education by integrating advanced digital tools into our daily curriculum. Our Smart Classes are designed to spark curiosity and make learning an immersive experience.
+            </p>
+            <p class="fn-sen fs-5 text-muted mb-4" data-aos="fade-up" data-aos-delay="400">
+                Equipped with interactive whiteboards and state-of-the-art audio-visual systems, these classrooms allow students to move beyond textbooks and explore the world through rich multimedia content and real-time simulations.
+            </p>
+        </div>
+        <div class="col-lg-6">
+            <div class="position-relative" data-aos="zoom-in" data-aos-delay="200">
+                <img src="{% static 'images/smclass.jpg' %}" class="img-fluid rounded-image shadow-lg" alt="Smart Class">
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 pt-lg-5">
+        <div class="col-12 text-center mb-5">
+            <h2 class="fn-sen fw-bold" data-aos="fade-up">Key Features of our Digital Classrooms</h2>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="feature-card p-4 h-100 shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-chalkboard-user fs-1 mb-3" style="color: var(--primary-color);"></i>
+                <h4 class="fn-sen fw-bold">Interactive Learning</h4>
+                <p class="text-muted">High-tech touchscreens allow students to interact with content, making complex subjects easier to grasp.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="feature-card p-4 h-100 shadow-sm" data-aos="fade-up" data-aos-delay="300">
+                <i class="fa-solid fa-photo-film fs-1 mb-3" style="color: var(--primary-color);"></i>
+                <h4 class="fn-sen fw-bold">Multimedia Resources</h4>
+                <p class="text-muted">Access to a vast library of 3D animations, educational videos, and digital experiments at the touch of a button.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="feature-card p-4 h-100 shadow-sm" data-aos="fade-up" data-aos-delay="400">
+                <i class="fa-solid fa-network-wired fs-1 mb-3" style="color: var(--primary-color);"></i>
+                <h4 class="fn-sen fw-bold">Collaborative Tools</h4>
+                <p class="text-muted">Connectivity features that enable students to collaborate on projects and share knowledge in real-time.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

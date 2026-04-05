@@ -1,0 +1,47 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+
+{% block main %}
+<div class="container-fluid mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-10">
+            <div class="p-4 shadow-lg rounded">
+                <h1 class="text-center text-primary mb-4 fs-2">Add Subjects</h1>
+
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="form-floating mb-3">
+                        <input type="text" name="subject_name" class="form-control" id="subjectName" placeholder="Enter subject name" required>
+                        <label for="subjectName">Subject Name</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <select name="sub_class" class="form-select" id="subjectClass" required>
+                            <option value="" selected disabled>-- Select class --</option>
+                            {% for e in cl %}
+                            <option value="{{e.class_name}}">{{e.class_name}}</option>
+                            {% endfor %}
+                        </select>
+                        <label for="subjectClass">Class</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="text" name="book" class="form-control" id="bookName" placeholder="Enter book name" required>
+                        <label for="bookName">Book Name</label>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <input type="text" name="steacher" class="form-control" id="teacherName" placeholder="Enter teacher name" required>
+                        <label for="teacherName">Teacher Name</label>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary w-100 py-2 fs-5">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

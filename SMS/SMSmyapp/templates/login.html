@@ -1,0 +1,56 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block main %}
+
+<div class="container-fluid bg-soft-gradient">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-card" data-aos="zoom-in">
+                <form action="{% url 'logcode' %}" method="post">
+                    {% csrf_token %}
+                    <div class="text-center mb-4">
+                        <img src="{% static 'images/sclogo1.png' %}" alt="Logo" class="img-fluid" width="200">
+                    </div>
+                    <h2 class="text-center mb-4" style="font-family: var(--font-heading); font-weight: 600;">Welcome User</h2>
+                    
+                    {% if msg %}
+                    <div class="alert alert-danger border-0 shadow-sm mb-4" role="alert" style="border-radius: 12px; font-size: 0.9rem;">
+                        <i class="fas fa-exclamation-circle me-2"></i> {{msg}}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="form-floating mb-3">
+                        <select name="usertype" class="form-select border-0 shadow-sm" id="utype" required style="border-radius: 12px; background-color: #f1f5f9;"> 
+                            <option value="" disabled selected>Select Usertype</option>
+                            <option value="admin">Admin</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="student">Student</option>
+                        </select>
+                        <label for="utype">Select User Type</label>
+                    </div>
+                    
+                    <div class="form-floating mb-3">
+                        <input type="text" name="userid" class="form-control border-0 shadow-sm" id="n" placeholder="Enter Username" required style="border-radius: 12px; background-color: #f1f5f9;">
+                        <label for="n">Username / ID</label>
+                    </div>
+                    
+                    <div class="form-floating mb-4">
+                        <input type="password" name="password" id="pass" class="form-control border-0 shadow-sm" placeholder="Enter Password" required style="border-radius: 12px; background-color: #f1f5f9;">
+                        <label for="pass">Password</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-premium w-100 py-3 shadow-sm">
+                        LOGIN <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                    
+                    <div class="text-center mt-4 pt-2">
+                        <p class="text-muted small">Having trouble logging in? <a href="#" class="text-decoration-none" style="color: var(--primary-color);">Contact Support</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

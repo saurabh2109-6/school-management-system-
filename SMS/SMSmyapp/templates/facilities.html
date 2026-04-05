@@ -1,0 +1,265 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block main %}
+<style>
+  /* Fonts */
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .fs-0 {
+    font-size: 70px;
+    font-weight: 800;
+    color: #CF593B;
+    border-left: 8px solid #CF593B;
+  }
+
+  @media only screen and (max-width: 600px) {
+    .fs-0 {
+      font-size: 40px;
+    }
+  }
+
+  .parallax {
+    position: relative;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .parallax::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Dark overlay */
+    z-index: 1;
+    border-radius: 20px;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    padding: 40px;
+  }
+
+  h1 {
+    font-size: 40px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #FFD700; /* Gold color */
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #FFFFFF; /* White text */
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Styles for Read More functionality */
+  .hidden-text {
+    display: none;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+
+  .hidden-text.visible {
+    display: block;
+    opacity: 1;
+  }
+
+  .read-more {
+    color: #FFD700;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: underline;
+  }
+
+</style>
+
+<div class="container">
+  <div class="row mt-5">
+    <div class="col-sm-4">
+      <h1 class="fs-0 fn-sen ps-5 fade-in" data-aos="fade-right" data-aos-offset="500" data-aos-delay="400" data-aos-duration="600">FACILITIES</h1>
+    </div>
+  </div>
+  <div class="row mt-5">
+    <div class="col-sm-1"></div>
+    <div class="col-md-10">
+
+      <div id="section1" class="parallax" style="background-image: url({% static 'images/comlab.jpg' %});">
+        <div class="content fade-in">
+          <h1>Computer Lab</h1>
+          <p>
+            We live in a digital age and those who stay abreast of the latest developments in technology have a better chance of succeeding in their social and professional lives. Students take to technology quite naturally...
+            <span class="hidden-text" id="more-text-1">
+              but what they need is disciplined guidance to turn their aptitude into a skill or qualification. Our Computer Lab does more than just introduce students to the fundamentals of computer science. Through a hands-on approach, we train students in the concepts of coding, web browsing, and designing. The students get exposure to different kinds of software and hardware. Outstanding students in the computer lab also get a chance to participate in inter-school contests and competitions.
+            </span>
+            <span class="read-more" onclick="toggleText(1)">Read More</span>
+          </p>
+        </div>
+      </div>
+
+      <div id="section2" class="parallax" style="background-image: url({% static 'images/langlab.jpg' %});">
+        <div class="content fade-in">
+          <h1>Language Lab</h1>
+          <p>
+            anguage is central to all learning. Students with a better grasp of language often perform better in studies and express themselves clearly and confidently. Our school has a language lab solely ...
+            <span class="hidden-text" id="more-text-2">
+              dedicated to developing and honing linguistic skills in students. We focus on two languages: Hindi and English. Trained teachers guide students in vocabulary, grammar, correct pronunciation, comprehension, voice modulation and expression. The aim is to build a strong foundation for correct language in students at a young age, because once a language sets in, it becomes difficult to change at a later stage. The language lab has books, dictionaries, audio guides, phonetic instructions to help students get an in-depth understanding of languages.
+            <span class="read-more" onclick="toggleText(2)">Read More</span>
+          </p>
+        </div>
+      </div>
+
+      <div id="section3" class="parallax" style="background-image: url({% static 'images/roblab.jpg' %});">
+        <div class="content fade-in">
+          <h1>Robotics Lab</h1>
+          <p>
+            The Robotics Lab in our school provides a perfect platform for students to mix science, innovation, and engineering creatively to arrive at smart solutions for the future. The lab is equipped with electronic and electrical equipment...
+            <span class="hidden-text" id="more-text-3">
+              and tools to help students tinker and experiment under the guidance of an expert teacher. The lab introduces students to the basics of robotics and teaches them the ways of harnessing technology to conceptualize, design, and operate intelligent machines. We particularly adopt an industry-oriented approach to teaching and provide all-around grooming for a career in robotics to those who may be interested. The robotics lab in our school helps develop a scientific temperament in students.
+            </span>
+            <span class="read-more" onclick="toggleText(3)">Read More</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- New Sections -->
+
+      <div id="section4" class="parallax" style="background-image: url({% static 'images/mdance.jpg' %}); ">
+        <div class="content fade-in">
+          <h1>Music & Dance Room</h1>
+          <p>
+            Our Music & Dance Room fosters creativity and artistic expression...
+            <span class="hidden-text" id="more-text-4">
+              The space is equipped with musical instruments, sound systems, and dance floors to nurture talent and encourage students to explore their artistic potential.
+            </span>
+            <span class="read-more" onclick="toggleText(4)">Read More</span>
+          </p>
+        </div>
+      </div>
+
+      <div id="section5" class="parallax" style="background-image: url({% static 'images/scilab.jpg' %}); ">
+        <div class="content fade-in">
+          <h1>Science Lab</h1>
+          <p>
+            Our Science Lab offers hands-on experiments that deepen understanding of biology, chemistry, and physics...
+            <span class="hidden-text" id="more-text-5">
+              Equipped with cutting-edge apparatus and materials, the lab fosters critical thinking and innovation.
+            </span>
+            <span class="read-more" onclick="toggleText(5)">Read More</span>
+          </p>
+        </div>
+      </div>
+
+      <div id="section6" class="parallax" style="background-image: url({% static 'images/library.jpg' %});">
+        <div class="content fade-in">
+          <h1>Library</h1>
+          <p>
+            Our library is a treasure trove of knowledge, offering an extensive collection of books, journals, and digital resources...
+            <span class="hidden-text" id="more-text-6">
+              Students can engage in research, enjoy reading for pleasure, and explore diverse subjects to enhance their learning experience.
+            </span>
+            <span class="read-more" onclick="toggleText(6)">Read More</span>
+          </p>
+        </div>
+      </div>
+
+      <div id="section7" class="parallax" style="background-image: url({% static 'images/helcare.jpg' %});">
+        <div class="content fade-in">
+          <h1>Healthcare & Medical Fitness</h1>
+          <p>
+            Our Healthcare facility ensures that students remain in good health with regular check-ups and a well-equipped infirmary...
+            <span class="hidden-text" id="more-text-7">
+              It also offers fitness programs designed to promote both physical and mental well-being.
+            </span>
+            <span class="read-more" onclick="toggleText(7)">Read More</span>
+          </p>
+        </div>
+      </div>
+
+      <div id="section8" class="parallax" style="background-image: url({% static 'images/sslab.jpg' %}); ">
+        <div class="content fade-in">
+          <h1>Social Science Lab</h1>
+          <p>
+            The Social Science Lab helps students understand the intricacies of history, geography, and economics...
+            <span class="hidden-text" id="more-text-8">
+              The lab is equipped with interactive tools and resources that make learning about society more engaging.
+            </span>
+            <span class="read-more" onclick="toggleText(8)">Read More</span>
+          </p>
+        </div>
+      </div>
+
+      <div id="section9" class="parallax" style=" background-image: url({% static 'images/art.jpg' %}); ">
+        <div class="content fade-in">
+          <h1>Art & Craft Room</h1>
+          <p>
+            Our Art & Craft Room is a vibrant space that encourages students to explore their creativity through various art forms...
+            <span class="hidden-text" id="more-text-9">
+              Equipped with materials for painting, sculpture, and craftwork, students are guided to express their imagination.
+            </span>
+            <span class="read-more" onclick="toggleText(9)">Read More</span>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Function to toggle the read more text
+  function toggleText(id) {
+    const moreText = document.getElementById('more-text-' + id);
+    if (moreText.classList.contains('visible')) {
+      moreText.classList.remove('visible');
+      document.querySelector(`#section${id} .read-more`).innerHTML = 'Read More';
+    } else {
+      moreText.classList.add('visible');
+      document.querySelector(`#section${id} .read-more`).innerHTML = 'Read Less';
+    }
+  }
+
+  // Custom animation script
+  window.addEventListener('scroll', function() {
+    const elements = document.querySelectorAll('.fade-in');
+    elements.forEach(el => {
+      const position = el.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+      if (position - windowHeight <= 0) {
+        el.classList.add('visible');
+      }
+    });
+  });
+</script>
+{% endblock %}

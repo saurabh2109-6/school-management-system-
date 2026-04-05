@@ -1,0 +1,122 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+
+{% block main %}
+<style>
+  
+</style>
+<div class="container-fluid mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-md-10 col-sm-12">
+            <div class="card shadow-lg p-4">
+                <h1 class="text-center text-primary mb-4 fs-2">Edit Teacher</h1>
+                <form method="post" >
+                    {% csrf_token %}
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" id="name" value="{{st.name}}" name="name" class="form-control" placeholder="Teacher's Name" required>
+                                <label for="name">Enter Name</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" id="fname" name="fname" value="{{st.fname}}" class="form-control" placeholder="Father's Name" required>
+                                <label for="fname">Enter Father's Name</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" id="mname" value="{{st.mname}}"  name="mname" class="form-control" placeholder="Mother's Name" required>
+                                <label for="mname">Enter Mother's Name</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" id="gender" value="{{st.gender}}"  name="gender" class="form-control" placeholder="Gender" required>
+                                <label for="gender">Gender</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="date" id="dob" name="dob" class="form-control" value="{{st.dob}}" placeholder="Date of Birth" required>
+                                <label for="dob">Date of Birth</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="number" id="contactno" value="{{st.contactno}}" name="contactno" class="form-control" placeholder="Contact Number" required>
+                                <label for="contactno">Contact Number</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="email" id="emailadd" value="{{st.emailadd}}" name="emailadd" class="form-control" placeholder="Email Address" required>
+                                <label for="emailadd">Email Address</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" id="tclass" value="{{st.tclass}}"  name="tclass" class="form-control" placeholder="Gender" required>
+                                <label for="tclass">Select Class</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" value="{{st.qualification}}" id="qualification" name="qualification" class="form-control" placeholder="Qualification" required>
+                                <label for="qualification">Qualification</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="number" value="{{st.salary}}" id="salary" name="salary" class="form-control" placeholder="Salary" required>
+                                <label for="salary">Salary</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" id="password" value="{{st.password}}" name="password" class="form-control" placeholder="password" required>
+                                <label for="password">Password</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="datetime" value="{{st.created_date}}" id="created_date" name="created_date" class="form-control" placeholder="created_date" readonly>
+                                <label for="created_date">Created Date</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <div class="form-floating">
+                                <input type="text" id="address" value="{{st.address}}" name="address" class="form-control" placeholder="Address" required>
+                                <label for="address">Address</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center ">
+                        <button type="submit" class="btn btn-success w-50 py-2 fs-5">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

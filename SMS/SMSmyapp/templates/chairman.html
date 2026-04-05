@@ -1,0 +1,44 @@
+{% extends 'layout.html' %}
+{% load static %}
+    {% block main %}
+    <style>
+        .fs-0{
+          font-size: 70px;
+          font-weight: 800;
+          color: #CF593B;
+          border-left: 8px solid #CF593B;
+      }
+      @media only screen and (max-width:600px){
+        .fs-0{
+            font-size: 40px;
+        }
+      }
+      </style>
+      <div class="container">
+        <div class="row  mt-5">
+          <div class="col-sm-12">
+            <h1 class="fs-0 fn-sen ps-5"  data-aos="fade-right" data-aos-offset="500"  data-aos-delay="400" data-aos-duration="600">CHAIRMAN'S <span class="text-dark">Message</span></h1>
+          </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-8 mt-5">
+                <h2 class="fn-sen" data-aos="fade-right" data-aos-offset="300"  data-aos-delay="1000" data-aos-duration="800">Dear Students, Parents, and Well-wishers,</h2>
+                <p class="fn-sen fs-5 pt-3" data-aos="fade-up" data-aos-offset="300"  data-aos-delay="1300" data-aos-duration="800">“In education lies the key to unlocking the golden door of freedom.” These profound words of Dr. A.P.J. Abdul Kalam resonate deeply with our mission here at Seth Anandram Jaipuria School. As the chairman of our esteemed institution, I am honored to lead a community dedicated to harnessing the transformative power of education.</p>
+                <p class="fn-sen fs-5 pt-3"  data-aos="fade-up" data-aos-offset="300"  data-aos-delay="1500" data-aos-duration="800">We firmly believe that education is not just about imparting knowledge but also empowering individuals to shape their destinies and change the world. In recognizing the pressing need for academic and skill-based learning in our community, we have tailored our curriculum to focus on practical expertise and hands-on experience.</p>
+                <p class="fn-sen fs-5 pt-3"  data-aos="fade-up" data-aos-offset="100"  data-aos-delay="1700" data-aos-duration="800">Our approach goes beyond traditional methods of education; we aim to equip our students with the skills they need to thrive in today’s dynamic and competitive world. In addition, we will instil values and attitudes for learners to lead with confidence</p>
+                <p class="fn-sen fs-5 pt-3"  data-aos="fade-up" data-aos-offset="100"  data-aos-delay="1900" data-aos-duration="800">Through a combination of innovative teaching methods and real-world applications, we nurture the talents and aspirations of our students. Whether it’s developing academic rigour, mastering technical skills, honing creative talents, or building critical thinking abilities, our school provides a supportive environment where every student can flourish.</p>
+                <p class="fn-sen fs-5 pt-3"  data-aos="fade-up" data-aos-offset="10"  data-aos-delay="2000" data-aos-duration="800">As we forge ahead on this noble path, let us unlock the doors of opportunity and pave the way for a brighter tomorrow through the power of new-age education.</p>
+
+            </div>
+            <div class="col-sm-1"></div>
+            <div class="col-sm-3">
+                <img src="{% static 'images/ajay.jpg'%}" class="img-fluid mt-5 rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="500"  data-aos-delay="400" data-aos-duration="800">
+                <h2 class="text-center pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="100"  data-aos-delay="00" data-aos-duration="800">Er. Ajay Chaudhary</h2>
+                <h4 class="text-center" data-aos="fade-up" data-aos-offset="110"  data-aos-delay="10" data-aos-duration="800">Chairman
+                    Seth Anandram Jaipuria School, Sadhu Campus – Barabanki</h4>
+            </div>
+        </div>
+
+    </div>    
+    {% endblock %}
+  

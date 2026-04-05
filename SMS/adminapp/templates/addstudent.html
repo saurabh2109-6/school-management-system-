@@ -1,0 +1,221 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+{% block main %}
+<style>
+    .content {
+        background-color: #f9f9f9;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-floating input, .form-floating select {
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+        padding-left: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .form-floating input:focus, .form-floating select:focus {
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+        border-color: #80bdff;
+    }
+
+    label {
+        padding-left: 15px;
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .form-floating .form-control, .form-floating .form-select {
+        padding: 15px 20px;
+        height: auto;
+    }
+
+    .form-floating {
+        position: relative;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Fixed floating label for select */
+    .form-floating select {
+        padding-top: 1.625rem; /* Adjusts padding so the label appears properly */
+        padding-bottom: 0.625rem; /* Adjusts padding */
+    }
+
+    .form-floating label {
+        padding-left: 0.75rem; /* Align the label correctly */
+        top: -0.5rem; /* Adjust the label position for select elements */
+        font-size: 16px;
+        transition: all 0.3s ease;
+    }
+
+    .form-floating select:focus + label,
+    .form-floating select:not(:placeholder-shown) + label {
+        transform: translateY(-150%);
+        font-size: 14px;
+        opacity: 0.65;
+    }
+
+    .form-floating select:focus {
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+        border-color: #80bdff;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+        border-radius: 8px;
+        padding: 12px 30px;
+        font-size: 18px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+        box-shadow: 0 5px 15px rgba(33, 136, 56, 0.4);
+    }
+
+    h1.text-center {
+        color: #495057;
+        margin-bottom: 30px;
+    }
+
+    .form-floating .form-control::placeholder {
+        color: transparent;
+    }
+
+    .form-floating input:focus::placeholder,
+    .form-floating input:not(:placeholder-shown) + label,
+    .form-floating select:not(:placeholder-shown) + label {
+        opacity: 0.65;
+        transform: translateY(-150%);
+        font-size: 14px;
+    }
+</style>
+
+
+    <!-- Dashboard Cards -->
+    <div class="container-fluid">
+        <div class="row">
+            <h1 class="text-center">Add Student</h1>
+            <form method="post">
+                {% csrf_token %}
+
+                {% if msg %}
+                <div class="text-center alert-danger">{{ msg }}</div>
+                {% endif %}
+
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <div class="form-floating">
+                            <input type="text" id="rollno" name="rollno" class="form-control" placeholder="Enter Roll No" required>
+                            <label for="rollno">Roll No.</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Student's Name" required>
+                            <label for="name">Enter Name</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" id="fname" name="fname" class="form-control" placeholder="Father's Name" required>
+                            <label for="fname">Enter Father's Name</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" id="mname" name="ename" class="form-control" placeholder="Mother's Name" required>
+                            <label for="mname">Enter Mother's Name</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <select id="gender" name="gender" class="form-select" required>
+                                <option value="" disabled selected>Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <label for="gender"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="date" id="dob" name="dob" class="form-control" placeholder="Date of Birth" required>
+                            <label for="dob">Date of Birth</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="number" id="contactno" name="contactno" class="form-control" placeholder="Contact Number" required>
+                            <label for="contactno">Contact Number</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="email" id="emailadd" name="emailaddress" class="form-control" placeholder="Email Address" required>
+                            <label for="emailadd">Email Address</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <select id="tclass" name="sclass" class="form-select" required>
+                                <option value="" disabled selected>Select class of Student</option>
+                                {% for c in cl %}
+                                <option value="{{c.class_name}}">{{c.class_name}}</option>
+                                {% endfor %}
+                            </select>
+                            <label for="tclass"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" id="duefees" name="duefees" class="form-control" placeholder="Due Fees" required>
+                            <label for="duefees">Due Fees</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" id="feepaid" name="feepaid" class="form-control" placeholder="Paid Fees" required>
+                            <label for="feepaid">Paid Fees</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="form-floating">
+                            <input type="text" id="address" name="address" class="form-control" placeholder="Address" required>
+                            <label for="address">Address</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success w-25 py-2 fs-5">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+{% endblock %}

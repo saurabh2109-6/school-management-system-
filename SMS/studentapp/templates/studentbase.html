@@ -1,0 +1,302 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sen:wght@400..800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    
+    <script src="https://kit.fontawesome.com/ae360af17e.js" crossorigin="anonymous"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: "Sen", sans-serif;
+        }
+
+        body {
+            font-size: 0.875rem;
+        }
+
+        .wrapper {
+            display: flex;
+            width: 100%;
+            height: 100vh; /* Full height of the viewport */
+        }
+
+        #sidebar {
+            max-width: 250px;
+            min-width: 250px;
+            background: #343a40;
+            color: white;
+            transition: all 0.35s ease-in-out;
+            height: 100vh; /* Full height of the viewport */
+        }
+
+        #sidebar.collapsed {
+            margin-left: -250px;
+        }
+
+        .sidebar-logo {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-logo a {
+            color: #e9ecef;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-item {
+            padding: 0.5rem 1rem;
+        }
+
+        .sidebar-link {
+            color: #e9ecef;
+            display: block;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+        }
+
+        .sidebar-link:hover {
+            background-color: #495057;
+            color: #ffffff;
+        }
+
+        .sidebar-link.collapsed::after {
+            content: "\f078";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            float: right;
+            transition: transform 0.2s;
+        }
+
+        .sidebar-link.collapsed[data-bs-target]:not([aria-expanded="false"])::after {
+            transform: rotate(180deg);
+        }
+
+        .main {
+            flex: 1;
+            background: #f8f9fa;
+            transition: all 0.35s ease-in-out;
+            height: 100vh; /* Full height of the viewport */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto; /* Allows content to scroll if it's too long */
+        }
+
+        .navbar {
+            background-color: #f8f9fa;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+        }
+
+        /* Footer styling */
+        .footer {
+            background-color: #f8f9fa;
+            padding: 0.5rem;
+        }
+
+        /* Sidebar Styles */
+        #sidebar {
+            position: relative;
+            z-index: 1;
+            transition: all 0.35s ease-in-out;
+        }
+
+        /* For Mobile Screens - When width is 768px or less */
+        @media (max-width: 768px) {
+            #sidebar {
+                position: fixed;  /* Fix the sidebar in place */
+                top: 0;
+                left: 0;
+                height: 100%;     /* Full height of the screen */
+                width: 250px;     /* Set the width of the sidebar */
+                margin-left: -250px; /* Initially hide the sidebar */
+                z-index: 1000;    /* Ensure it's on top of the content */
+            }
+
+            #sidebar.collapsed {
+                margin-left: 0;  /* Show the sidebar when not collapsed */
+            }
+
+            .main {
+                transition: none; /* Disable the content moving effect */
+            }
+        }
+
+        /* Close button styling for mobile view */
+        #sidebar-close {
+            display: none; /* Hidden by default */
+            font-size: 1.25rem;
+            color: #495057;
+        }
+
+        /* Show the close button only in mobile view */
+        @media (max-width: 768px) {
+            #sidebar-close {
+                display: block; /* Show the button on small screens */
+            }
+        }
+
+        /* Dark mode styles */
+        body[data-bs-theme='dark'] {
+            background-color: #121212;
+            color: #e9ecef;
+        }
+
+        body[data-bs-theme='dark'] #sidebar {
+            background-color: #343a40;
+        }
+
+        body[data-bs-theme='dark'] .main {
+            background-color: #1e1e1e;
+        }
+
+        body[data-bs-theme='dark'] .navbar {
+            background-color: #212529;
+        }
+
+        body[data-bs-theme='dark'] .sidebar-link {
+            color: #e9ecef;
+        }
+
+        body[data-bs-theme='dark'] .form-control {
+            background-color: #1E1E1E;
+            color: #e9ecef;
+            border: 1px solid #495057;
+        }
+
+        body[data-bs-theme='dark'] table {
+            background-color: #1E1E1E;
+            color: #e9ecef;
+        }
+
+        body[data-bs-theme='dark'] th, body[data-bs-theme='dark'] td {
+            border-color: #495057;
+        }
+
+        body[data-bs-theme='dark'] .btn, body[data-bs-theme='dark'] .btn-light {
+            background-color: #495057;
+            color: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <aside id="sidebar" style="font-size: 15px;">
+            <div class="sidebar-logo">
+                <a href="#">Student</a>
+                <button id="sidebar-close" class="btn d-md-none ms-auto text-light">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-item">
+                    <a href="{% url 'studentapp:studenthome' %}" class="sidebar-link"><i class="fa-solid fa-home pe-3"></i> Dashboard</a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="{% url 'studentapp:stuattend' %}" class="sidebar-link"><i class="fa-solid fa-home pe-3"></i>View Attendence</a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="{% url 'studentapp:stuslm' %}" class="sidebar-link"><i class="fa-solid fa-home pe-3"></i>View Study Material</a>
+                </li>
+
+                <li class="sidebar-item">
+                    <a href="{% url 'studentapp:updatepro' %}" class="sidebar-link"><i class="fa-solid fa-user pe-3"></i>Update Profile</a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="{% url 'studentapp:updatepass' %}" class="sidebar-link"><i class="fa-solid fa-envelope pe-3"></i>Upadate Password</a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="{% url 'studentapp:studentlogout' %}" class="sidebar-link"><i class="fa-solid fa-cog pe-3"></i>Logout</a>
+                </li>
+            </ul>
+        </aside>
+        <div class="main">
+            <nav class="navbar navbar-expand px-3 border-bottom">
+                <button class="btn" id="sidebar-toggle" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h3 class="ps-3 pt-2">School Management System</h3>
+                <div class="navbar-nav ms-auto">
+                    <button id="theme-toggle" class="btn">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                    <ul class="navbar-nav ms-3 fs-5"></ul>
+                        <li class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle fs-4 text-danger" data-bs-toggle="dropdown" aria-expanded="false">
+                                {{Student.name}}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end fs-5">
+                                <li><a class="dropdown-item" href="">Profile</a></li>
+                                <li><a class="dropdown-item" href="{% url 'studentapp:updatepass' %}">Update Password</a></li>
+                                <li><a class="dropdown-item" href="{% url 'studentapp:studentlogout' %}">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="content">
+                {% block student %}
+
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+    <script>
+        const sidebarToggle = document.querySelector("#sidebar-toggle");
+        sidebarToggle.addEventListener("click", function() {
+            document.querySelector("#sidebar").classList.toggle("collapsed");
+        });
+
+        // Close button js
+        const sidebarCloseButton = document.querySelector("#sidebar-close");
+        sidebarCloseButton.addEventListener("click", function() {
+            const sidebar = document.querySelector("#sidebar");
+            sidebar.classList.toggle("collapsed");
+            console.log("Close button clicked, sidebar collapsed: ", sidebar.classList.contains("collapsed"));
+        });
+
+        // Theme toggle
+        const themeToggleButton = document.querySelector("#theme-toggle");
+        const currentTheme = localStorage.getItem("theme") || "light";
+        document.body.setAttribute("data-bs-theme", currentTheme);
+
+        themeToggleButton.addEventListener("click", function() {
+            let newTheme = document.body.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+            document.body.setAttribute("data-bs-theme", newTheme);
+            localStorage.setItem("theme", newTheme);
+            themeToggleButton.innerHTML = newTheme === "dark" ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+        });
+    </script>
+</body>
+</html>

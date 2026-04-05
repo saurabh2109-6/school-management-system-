@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+{% load static %}
+    {% block main %}
+    <div class="container">
+      <div class="row  mt-5">
+        <div class="col-sm-6">
+          <h1 class="journey-header" data-aos="fade-right" data-aos-duration="800">
+              <span class="p-1" style="border-bottom: 5px solid var(--primary-color);">ABOUT</span> <span style="color: var(--primary-color);">US</span>
+          </h1>
+        </div>
+      </div>
+      <div class="col-sm-12"  data-aos="zoom-in" data-aos-offset="500"  data-aos-delay="400" data-aos-duration="1000">
+        <img src="{% static 'images/banner3.jpg'%}" alt="" class="img-fluid mt-5 rounded-image p-0" style="width: 100%; border-radius: 24px;">
+      </div>
+      <div class="col-sm-12">
+        <h3 data-aos="fade-up" data-aos-duration="800"> 
+          <span style="color: var(--primary-color); font-weight: bold;">Seth Anandram Jaipuria School, Sadhu Campus – Barabanki </span>
+          is committed to <span style="color: var(--primary-color); font-weight: bold;">‘Empower, Enthuse and Excel’</span> 
+          in providing quality education and ensuring that every child is taught the necessary values to guide him/her through the journey of life. 
+          We at Seth Anandram Jaipuria School endow education for LIFE!
+        </h3>
+      </div>
+      <div class="col-sm-12 mt-5">
+        <h2 data-aos="fade-up" data-aos-duration="800">WHO <span style="color: var(--primary-color); font-weight: bold; font-size: 40px;">WE ARE ?</span></h2>
+        <p class="fn-sen fs-4" data-aos="fade-up" data-aos-offset="250"  data-aos-delay="200" data-aos-duration="500">Seth Anandram Jaipuria School, Sadhu Campus – Barabanki, is spread over a lush green campus of 2.16 acres. It offers an extensive range of facilities for the all-round development of every child. Every classroom of the school has Digital Smart Boards</p>
+
+        <p class="fn-sen pt-3 fs-4" data-aos="fade-up" data-aos-offset="270"  data-aos-delay="200" data-aos-duration="500">We adopt a child-centric approach to education and recognize talent in our students. New, modern-day pedagogical concepts such as Design Thinking, Literacy and Numeracy Skills are part of the school’s curriculum. We stress on good values like compassion, empathy, kindness, solidarity and tolerance as much as we emphasize on intellect, wit, critical thinking, and analytical reasoning.</p>
+      </div>
+    </div>    
+   {% endblock %}
+ 

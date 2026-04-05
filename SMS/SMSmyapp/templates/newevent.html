@@ -1,0 +1,138 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block main %}
+<style>
+    .fs-0 {
+        font-size: 70px;
+        font-weight: 800;
+        color: #CF593B;
+        border-left: 8px solid #CF593B;
+    }
+
+    @media only screen and (max-width:600px) {
+        .fs-0 {
+            font-size: 40px;
+        }
+    }
+
+ 
+    .btn-dan {
+        position: relative;
+        overflow: hidden;
+        border: none;
+        color: #000000;
+        background-color: #ffffff;
+        transition: color 0.4s, background-color 0.4s;
+    }
+
+    .btn-dan::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background-color: #CF593B;
+        transition: left 0.7s;
+        z-index: 0;
+    }
+
+    .btn-dan:hover::before {
+        left: 0;
+    }
+
+    .btn-dan:hover {
+        color: #fff;
+        /* background-color: #CF593B; */
+    }
+
+    .btn-dan span {
+        position: relative;
+        z-index: 1;
+    }
+</style>
+<div class="container">
+    <div class="row  mt-5">
+        <div class="col-sm-12">
+            <h1 class="fs-0 fn-sen ps-5" data-aos="fade-right" data-aos-offset="500" data-aos-delay="400"
+                data-aos-duration="600">NEWS <span class="text-dark">EVENT</span></h1>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-4 text-center p-5">
+            <img src="{% static 'images/ne1.jpg'%}" class="img-fluid mt-5 rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="500"  data-aos-delay="400" data-aos-duration="800">
+            <h2 class="pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="100"  data-aos-delay="00" data-aos-duration="800">
+                3rd Refresher Training Certificate Distribute</h2>
+            <p class="fn-sen fs-5 pt-3" data-aos="fade-up" data-aos-offset="200"  data-aos-delay="500" data-aos-duration="800">Empowering educators, enriching education! Teachers of Seth Anandram Jaipuria School, Sadhu Campus, Barabanki, proudly received certificates for completing the Jaipuria Annual Refresher Training 2024. This intensive program equipped them with cutting-edge skills, upskilling and reskilling to stay ahead in the ever-evolving educational landscape. Congratulations to our dedicated teachers on their commitment to excellence!</p>
+            <a href="" class="btn btn-dan fs-5" data-aos="zoom-in"> <span>Read more..</span></a>
+
+        </div>
+        <div class="col-sm-4 p-5 text-center">
+            <img src="{% static 'images/ne2.jpg'%}" class="img-fluid mt-5 rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="500"  data-aos-delay="400" data-aos-duration="800">
+            <h2 class="pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="100"  data-aos-delay="00" data-aos-duration="800">
+                Independence Day Celebration</h2>
+            <p class="fn-sen fs-5 pt-3" data-aos="fade-up" data-aos-offset="200"  data-aos-delay="500" data-aos-duration="800">Cheers to saluting the spirit of freedom! Seth Anandram Jaipuria School, Sadhu Campus Barabanki, celebrated Independence Day 2024 with patriotic fervor! Our students and staff proudly hoisted the tricolor, honouring India's 78th year of independence. With cultural performances, heartfelt speeches, and a tribute to national heroes, we reignited the flame of freedom and unity. May [...]</p>
+            <a href="" class="btn btn-dan fs-5" data-aos="zoom-in"><span>Read more..</span></a>
+
+
+        </div>
+        <div class="col-sm-4 p-5 text-center">
+            <img src="{% static 'images/ne2.jpg'%}" class="img-fluid mt-5 rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="500"  data-aos-delay="400" data-aos-duration="800">
+            <h2 class="pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="100"  data-aos-delay="00" data-aos-duration="800">
+                5th Dr. Rajaram Jaipuria Memorial Lecture on “The Rise of India as Vishwa Guru – नया युग नई ऊँचाइयाँ”</h2>
+            <p class="fn-sen fs-5 pt-3" data-aos="fade-up" data-aos-offset=""  data-aos-delay="500" data-aos-duration="800">Shri Ram Nath Kovind, Hon'ble 14th President of India, delivered the 5th Dr. Rajaram Jaipuria Memorial Lecture on “The Rise of India as Vishwa Guru – नया युग नई ऊँचाइयाँ" on Saturday, August 3, 2024, at Bharat Mandapam, Pragati Maidan, New Delhi. At the August gathering, he was warmly welcomed by Shri Shishir Jaipuria, Chairman, [...]</p>
+            <a href="" class="btn btn-dan fs-5" data-aos="zoom-in"><span>Read more..</span></a>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-4 text-center p-5">
+            <img src="{% static 'images/ne4.jpeg'%}" class="img-fluid mt-5 rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="200"  data-aos-delay="400" data-aos-duration="800">
+            <h2 class="pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="200"  data-aos-delay="400" data-aos-duration="800">
+                Synopsis of Summer Camp Activities and Closing Ceremony</h2>
+            <p class="fn-sen fs-5 pt-3" data-aos="fade-up" data-aos-offset="200"  data-aos-delay="500" data-aos-duration="800">Venue- Seth Anandram Jaipuria School Sadhu Campus Barabanki Time - 8.00am to 12.00pm Summer Camp Activities: Arts and Crafts: Students explored their creativity through various projects, including Art and Craft. These activities helped enhance their artistic skills and provided a platform for self-expression. Sports and Recreation: A range of sports activities, such as basketball, Cone [...]</p>
+            <a href="" class="btn btn-dan fs-5" data-aos="zoom-in"><span>Read more..</span></a>
+
+
+        </div>
+        <div class="col-sm-4 p-5 text-center">
+            <img src="{% static 'images/bo.png'%}" class="mt-5 h-100" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="200"  data-aos-delay="400" data-aos-duration="800">
+        </div>
+        <div class="col-sm-4 p-5 text-center">
+            <img src="{% static 'images/ne6.jpg'%}" class="img-fluid mt-5 rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="200"  data-aos-delay="400" data-aos-duration="800">
+            <h2 class="pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="200"  data-aos-delay="400" data-aos-duration="800">
+                Mother’s Day Celebration 2024</h2>
+            <p class="fn-sen fs-5 pt-3" data-aos="fade-up" data-aos-offset=""  data-aos-delay="500" data-aos-duration="800">In the heart of a bustling school campus, a special celebration unfolds to honor the remarkable mothers within the school community. As Mother's Day approaches, students and teachers alike buzz with excitement, eagerly preparing for the festivities ahead. Classroom walls are adorned with colorful artwork and heartfelt messages, each one a testament to the love [...]</p>
+            <a href="" class="btn btn-dan fs-5" data-aos="zoom-in"><span>Read more..</span></a>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-4 text-center p-5">
+            <img src="{% static 'images/ne4.jpeg'%}" class="img-fluid mt-5 rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="200"  data-aos-delay="400" data-aos-duration="800">
+            <h2 class="pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="200"  data-aos-delay="400" data-aos-duration="800">
+                Synopsis of Summer Camp Activities and Closing Ceremony</h2>
+            <p class="fn-sen fs-5 pt-3" data-aos="fade-up" data-aos-offset="200"  data-aos-delay="500" data-aos-duration="800">Venue- Seth Anandram Jaipuria School Sadhu Campus Barabanki Time - 8.00am to 12.00pm Summer Camp Activities: Arts and Crafts: Students explored their creativity through various projects, including Art and Craft. These activities helped enhance their artistic skills and provided a platform for self-expression. Sports and Recreation: A range of sports activities, such as basketball, Cone [...]</p>
+            <a href="" class="btn btn-dan fs-5" data-aos="zoom-in"><span>Read more..</span></a>
+
+        </div>
+        <div class="col-sm-4 p-5 text-center">
+            <img src="{% static 'images/ne5.jpg'%}" class="img-fluid mt-5 rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="200"  data-aos-delay="400" data-aos-duration="800">
+            <h2 class="pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="200"  data-aos-delay="400" data-aos-duration="800">
+                Watermelon Party for Pre-Primary wing at Seth Anandram Jaipuria School Sadhu Campus Barabanki</h2>
+            <p class="fn-sen fs-5 pt-3" data-aos="fade-up" data-aos-offset="200"  data-aos-delay="500" data-aos-duration="800">Seth Anandram jaipuria school Sadhu Campus barabanki recently held a vibrant and exciting Watermelon Party for its young learners, aiming to celebrate summer and introduce the children to healthy eating habits in a fun and engaging way. Event Highlights Welcome and Introduction: The party began with a warm welcome by the teachers, who introduced the [...]</p>
+            <a href="" class="btn btn-dan fs-5" data-aos="zoom-in"><span>Read more..</span></a>
+
+        </div>
+        <div class="col-sm-4 p-5 text-center">
+            <img src="{% static 'images/ne6.jpg'%}" class="img-fluid mt-5 rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="200"  data-aos-delay="400" data-aos-duration="800">
+            <h2 class="pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="200"  data-aos-delay="400" data-aos-duration="800">
+                Mother’s Day Celebration 2024</h2>
+            <p class="fn-sen fs-5 pt-3" data-aos="fade-up" data-aos-offset="200"  data-aos-delay="500" data-aos-duration="800">In the heart of a bustling school campus, a special celebration unfolds to honor the remarkable mothers within the school community. As Mother's Day approaches, students and teachers alike buzz with excitement, eagerly preparing for the festivities ahead. Classroom walls are adorned with colorful artwork and heartfelt messages, each one a testament to the love [...]</p>
+            <a href="" class="btn btn-dan fs-5" data-aos="zoom-in"><span>Read more..</span></a>
+
+
+        </div>
+    </div>
+</div>
+{% endblock %}

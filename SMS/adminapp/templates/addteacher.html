@@ -1,0 +1,118 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+
+{% block main %}
+<style>
+  
+</style>
+<div class="container-fluid mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-md-10 col-sm-12">
+            <div class="card shadow-lg p-4">
+                <h1 class="text-center text-primary mb-4 fs-2">Add Teacher</h1>
+                <form method="post" >
+                    {% csrf_token %}
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" id="name" name="name" class="form-control" placeholder="Teacher's Name" required>
+                                <label for="name">Enter Name</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" id="fname" name="fname" class="form-control" placeholder="Father's Name" required>
+                                <label for="fname">Enter Father's Name</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" id="mname" name="mname" class="form-control" placeholder="Mother's Name" required>
+                                <label for="mname">Enter Mother's Name</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select id="gender" name="gender" class="form-select" required>
+                                    <option value="" disabled selected>-- Select Gender --</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <label for="gender">Gender</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="date" id="dob" name="dob" class="form-control" placeholder="Date of Birth" required>
+                                <label for="dob">Date of Birth</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="number" id="contactno" name="contactno" class="form-control" placeholder="Contact Number" required>
+                                <label for="contactno">Contact Number</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="email" id="emailadd" name="emailadd" class="form-control" placeholder="Email Address" required>
+                                <label for="emailadd">Email Address</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select id="tclass" name="tclass" class="form-select" required>
+                                    <option value="" disabled selected>Select class of teacher</option>
+                                    {% for c in cl %}
+                                    <option value="{{c.class_name}}">{{c.class_name}}</option>
+                                    {% endfor %}
+                                </select>
+                                <label for="tclass">Select Class</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" id="address" name="address" class="form-control" placeholder="Address" required>
+                                <label for="address">Address</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="number" id="salary" name="salary" class="form-control" placeholder="Salary" required>
+                                <label for="salary">Salary</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <div class="form-floating">
+                                <input type="text" id="qualification" name="qualification" class="form-control" placeholder="Qualification" required>
+                                <label for="qualification">Qualification</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center ">
+                        <button type="submit" class="btn btn-success w-50 py-2 fs-5">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

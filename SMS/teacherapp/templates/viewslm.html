@@ -1,0 +1,30 @@
+{% extends 'teacherbase.html' %}
+{% load static %}
+
+{% block teacher %}
+
+<div class="row">
+    <div class="col-sm-12">
+        <h1 class="text-center">View Study Learning Material</h1>
+        <table class="table fs-5">
+            <tr>
+                <th>S no.</th>
+                <th>Title</th>
+                <th>Action</th>
+            </tr>
+            {% for e in slm %}
+              <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{e.title}}</td>
+                <td>
+                    <a href="{{e.sm.url}}" target="_blank" class="btn btn-warning">view</a>
+                    <a href="{{e.sm.url}}" target="_blank" class="btn btn-success" download >Download</a>
+                 
+                </td>
+              </tr>
+              {% endfor %}
+        </table>
+    </div>
+</div>
+
+{% endblock %}

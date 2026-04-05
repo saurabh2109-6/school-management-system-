@@ -1,0 +1,56 @@
+{% extends 'teacherbase.html' %}
+{% load static %}
+
+{% block teacher %}
+
+<div class="row">
+    <div class="col-sm-12">
+        <h1 class="text-center">Add Attendence</h1>
+        {% if msg %}
+        <div class="alert alert-danger alert-dismissible fade show text-center fs-5" role="alert">
+            {{msg}}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        
+        </div>
+        {% endif %}
+        <table class="table fs-5">
+            <tr>
+                <th>S.no</th>
+                <th>Roll No</th>
+                <th>S id</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Attendence</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+            {% for s in st %}
+            <form method="post">
+              {% csrf_token %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td><input type="text" name="rollno" value="{{s.rollno}}" class="form-control" readonly style="max-width: 100px; border: none; background-color: transparentx;"></td>
+                    <td><input type="text" name="sid" id=""class="form-control" value="{{s.id}}" readonly></td>
+                    <td><input type="text" value="{{s.name}}" class="form-control" name="name" readonly></td>
+                    <td>{{s.sclass}}</td>
+                    <td>
+                        <select name="status" class="form-select" id="">
+                            <option value="A">Absent</option>
+                            <option value="P">Present</option>
+                        </select>
+                    </td>
+                    <td>
+                        <input type="date" class="form-control" name="created_date" id="" required>
+                    </td>
+                    <td>
+                        <button type="submit" class="btn  btn-success">Mark</button>
+                    </td>
+                </tr>
+            </form>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+{% endblock %}

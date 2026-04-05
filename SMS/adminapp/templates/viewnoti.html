@@ -1,0 +1,34 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+
+{% block main %}
+
+<div class="row">
+    <div class="col-sm-12">
+        <h1 class="text-center">View Announcement</h1>
+
+        <table class="table table-bordered w-50 mx-auto mt-5">
+            <tr>
+                <th>Sr.no</th>
+                <th>Title</th>
+                <th>Document</th>
+                <th>Announcement Date</th>
+                <th>Action</th>
+            </tr>
+            {% for e in nt %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{e.text}}</td>
+                <td><a href="{{e.doc.url}}" class="btn btn-success">view</a>
+                    <a href="{{e.doc.url}}" class="btn btn-danger" download>Download</a>
+                </td>
+                <td>{{e.created_date}}</td>
+                <td><a href="{% url 'adminapp:delnoti' id=e.id %}" class="btn btn-danger">Delete</a></td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+</div>
+
+{% endblock %}

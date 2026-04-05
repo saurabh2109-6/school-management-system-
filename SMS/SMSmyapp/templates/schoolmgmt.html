@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+{% load static %}
+    {% block main %}
+    <style>
+        .fs-0{
+          font-size: 70px;
+          font-weight: 800;
+          color: #CF593B;
+          border-left: 8px solid #CF593B;
+      }
+      @media only screen and (max-width:600px){
+        .fs-0{
+            font-size: 40px;
+        }
+      }
+      </style>
+      <div class="container">
+        <div class="row  mt-5">
+          <div class="col-sm-12">
+            <h1 class="fs-0 fn-sen ps-5"  data-aos="fade-right" data-aos-offset="500"  data-aos-delay="400" data-aos-duration="600">SCHOOL MANAGEMENT <span class="text-dark">TEAM</span></h1>
+          </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-3 p-5"><img src="{% static 'images/sadhuram.jpg'%}" class="p-2 img-fluid mt-5  rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="500"  data-aos-delay="400" data-aos-duration="800">
+                <h2 class="text-center pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="100"  data-aos-delay="00" data-aos-duration="800">Shri Sadhu Ram Ji</h2>
+                <h4 class="text-center fw-bold" data-aos="fade-up" data-aos-offset="110"  data-aos-delay="10" data-aos-duration="800">Founder</h4>
+            </div>
+            <div class="col-sm-3 p-5"><img src="{% static 'images/suahma.jpg'%}" class=" p-2 img-fluid mt-5  rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="500"  data-aos-delay="400" data-aos-duration="800">
+                <h2 class="text-center pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="100"  data-aos-delay="00" data-aos-duration="800">Smt. Sushmawati Ji</h2>
+                <h4 class="text-center fw-bold" data-aos="fade-up" data-aos-offset="110"  data-aos-delay="10" data-aos-duration="800">Founder</h4>
+            </div>
+            <div class="col-sm-3 p-5"><img src="{% static 'images/ajay.jpg'%}" class=" p-2 img-fluid mt-5  rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="500"  data-aos-delay="400" data-aos-duration="800">
+                <h2 class="text-center pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="100"  data-aos-delay="00" data-aos-duration="800">Er. Ajay Chaudhary</h2>
+                <h4 class="text-center fw-bold" data-aos="fade-up" data-aos-offset="110"  data-aos-delay="10" data-aos-duration="800">Chairman</h4>
+            </div>
+            <div class="col-sm-3 p-5"><img src="{% static 'images/MISUMA.jpg'%}" class="p-2 img-fluid mt-5  rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="500"  data-aos-delay="400" data-aos-duration="800">
+                <h2 class="text-center pt-3 fw-bold" style="color: #CF593B;" data-aos="fade-up" data-aos-offset="100"  data-aos-delay="00" data-aos-duration="800">Ms. Uma Chaudhary</h2>
+                <h4 class="text-center fw-bold" data-aos="fade-up" data-aos-offset="110"  data-aos-delay="10" data-aos-duration="800">Director</h4>
+            </div>
+            
+        </div>
+
+
+        
+    </div>    
+    {% endblock %}
+  

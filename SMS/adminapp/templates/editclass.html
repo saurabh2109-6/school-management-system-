@@ -1,0 +1,64 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+
+{% block main %}
+<div class="content">
+  <!-- Dashboard Cards -->
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-sm-5">
+        <div class="card shadow-lg mt-5">
+          <div class="card-header bg-dark text-white text-center">
+            <h2 class="fs-1">Edit Class</h2>
+          </div>
+          <div class="card-body ">
+            <form method="post" >
+              {% csrf_token %}
+              <div class="form-group row mb-3 fs-5">
+                <label class="col-sm-4 col-form-label fs-5">Class ID</label>
+                <div class="col-sm-8">
+                  <input type="number" name="cid" value="{{ cl.cid }}" class="form-control" readonly>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3">
+                <label class="col-sm-4 col-form-label fs-5">Class Name</label>
+                <div class="col-sm-8">
+                  <input type="text" name="class_name" class="form-control" value="{{ cl.class_name }}">
+                </div>
+              </div>
+
+              <div class="form-group row mb-3">
+                <label class="col-sm-4 col-form-label fs-5">Seats</label>
+                <div class="col-sm-8">
+                  <input type="text" name="seats" class="form-control" value="{{ cl.seats }}">
+                </div>
+              </div>
+
+              <div class="form-group row mb-3">
+                <label class="col-sm-4 col-form-label fs-5">Room No</label>
+                <div class="col-sm-8">
+                  <input type="text" name="roomno" class="form-control" value="{{ cl.roomno }}">
+                </div>
+              </div>
+
+              <div class="form-group row mb-3">
+                <label class="col-sm-4 col-form-label fs-5">Added Date</label>
+                <div class="col-sm-8">
+                  <input type="text" name="created_date" class="form-control" value="{{ cl.created_date }}" readonly>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-sm-6 mx-auto text-center">
+                  <button type="submit" class="btn btn-success w-50 fs-5">Save Changes</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

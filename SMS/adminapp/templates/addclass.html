@@ -1,0 +1,44 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+
+{% block main %}
+  <!-- Dashboard Cards -->
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg mt-5">
+        <div class="card-body p-4">
+          <h1 class="text-center mb-4">Add Class</h1>
+          <form method="post">
+            {% csrf_token %}
+            <div class="form-group row mb-3">
+              <label for="class_name" class="col-sm-4 col-form-label fs-5 text-end">Enter Class Name:</label>
+              <div class="col-sm-8">
+                <input type="text" name="class_name" class="form-control fs-5" id="class_name" placeholder="e.g., Grade 10" required>
+              </div>
+            </div>
+            <div class="form-group row mb-3">
+              <label for="seats" class="col-sm-4 col-form-label fs-5 text-end">No Of Seats:</label>
+              <div class="col-sm-8">
+                <input type="text" name="seats" class="form-control fs-5" id="seats" placeholder="e.g., 30" required>
+              </div>
+            </div>
+            <div class="form-group row mb-4">
+              <label for="roomno" class="col-sm-4 col-form-label fs-5 text-end">Room No:</label>
+              <div class="col-sm-8">
+                <input type="text" name="roomno" class="form-control fs-5" id="roomno" placeholder="e.g., 101" required>
+              </div>
+            </div>
+            <div class="text-center">
+              <button type="submit" class="btn btn-success w-50 fs-5 btn-lg">
+                Add Class
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+    

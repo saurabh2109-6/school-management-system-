@@ -1,0 +1,53 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+
+{% block main %}
+<!-- Dashboard Cards -->
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-md-12">
+      <!-- <div class="shadow-lg mt-5">
+        <div class="card-body"> -->
+      <h2 class="text-center text-danger fs-1 mb-4">View Class</h2>
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered fs-5">
+          <thead class="table-dark">
+            <tr>
+              <th>Class ID</th>
+              <th>Class Name</th>
+              <th>Seats</th>
+              <th>Room No</th>
+              <th>Created Date</th>
+              <th>Delete</th>
+              <th>Edit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in cl %}
+            <tr>
+              <td>{{ e.cid }}</td>
+              <td>{{ e.class_name }}</td>
+              <td>{{ e.seats }}</td>
+              <td>{{ e.roomno }}</td>
+              <td>{{ e.created_date }}</td>
+              <td>
+                <a href="{% url 'adminapp:delclass' id=e.cid %}" class="btn btn-danger btn-sm w-100">
+                  <i class="fas fa-trash-alt"></i> Delete
+                </a>
+              </td>
+              <td>
+                <a href="{% url 'adminapp:editclass' id=e.cid %}" class="btn btn-success btn-sm w-100">
+                  <i class="fas fa-edit"></i> Edit
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- </div>
+    </div> -->
+  </div>
+</div>
+{% endblock %}

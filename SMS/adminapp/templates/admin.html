@@ -1,0 +1,510 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+
+{% block main %}
+<style>
+    .dashboard-header {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .dashboard-header h1 {
+        font-size: 2.5rem;
+        color:#00B4D8;
+    }
+
+    .dashboard-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .dashboard-card {
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin: 20px;
+        width: 350px;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .dashboard-card h3 {
+        font-size: 1.2rem;
+        color: #000000;
+    }
+
+    .dashboard-card i {
+        font-size: 3rem;
+        color: #007bff;
+        margin-bottom: 15px;
+    }
+
+    .dashboard-card p {
+        font-size: 1rem;
+        color: #000000;
+    }
+
+    .dashboard-link {
+        text-decoration: none;
+        color: #007bff;
+        font-weight: 500;
+        font-size: 1rem;
+    }
+
+    .dashboard-link:hover {
+        text-decoration: underline;
+    }
+
+    .count {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #28a745;
+    }
+
+    .announcements, .recent-activity, .calendar, .quick-links {
+        margin-top: 30px;
+    }
+
+    .announcements, .recent-activity {
+        background-color: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .announcements h3, .recent-activity h3 {
+        color: #000000;
+        margin-bottom: 15px;
+    }
+
+    .calendar iframe {
+        width: 100%;
+        height: 400px;
+        border: 0;
+    }
+
+    .quick-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .quick-link {
+        background-color: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        margin: 10px;
+        flex-grow: 1;
+    }
+
+    .quick-link i {
+        font-size: 2rem;
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+
+    .chart {
+        margin: 20px auto;
+        width: 90%;
+    }
+
+    .notifications {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-top: 30px;
+    }
+
+    .notifications h3 {
+        color: #000000;
+        margin-bottom: 15px;
+    }
+
+    .notifications ul {
+        list-style-type: none;
+        padding: 0;
+    }
+
+    .notifications li {
+        padding: 10px 0;
+        font-size: 15px;
+        /* border-bottom: 1px solid #dee2e6; */
+    }
+  /* Dark mode global styles */
+body[data-bs-theme='dark'] {
+    background-color: #121212;
+    color: #e9ecef;
+}
+
+/* Sidebar dark mode */
+body[data-bs-theme='dark'] #sidebar {
+    background-color: #343a40;
+}
+
+/* Main content dark mode */
+body[data-bs-theme='dark'] .main {
+    background-color: #1e1e1e;
+}
+
+/* Navbar dark mode */
+body[data-bs-theme='dark'] .navbar {
+    background-color: #212529;
+}
+
+/* Dashboard Card styles in dark mode */
+body[data-bs-theme='dark'] .dashboard-card {
+    background-color: #2c2c2c;
+    color: #e9ecef;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+body[data-bs-theme='dark'] .dashboard-card h3 {
+    color: #ffffff;
+}
+
+body[data-bs-theme='dark'] .dashboard-card p {
+    color: #e9ecef;
+}
+
+body[data-bs-theme='dark'] .dashboard-card i {
+    color: #00b4d8;
+}
+
+body[data-bs-theme='dark'] .dashboard-link {
+    color: #00b4d8;
+}
+
+/* Announcements and Recent Activity in dark mode */
+body[data-bs-theme='dark'] .announcements,
+body[data-bs-theme='dark'] .recent-activity {
+    background-color: #2c2c2c; /* Dark background */
+    color: #e9ecef; /* Light text color */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+body[data-bs-theme='dark'] .announcements h3,
+body[data-bs-theme='dark'] .recent-activity h3 {
+    color: #ffffff; /* White headings */
+}
+
+body[data-bs-theme='dark'] .announcements p,
+body[data-bs-theme='dark'] .recent-activity ul li {
+    color: #e9ecef; /* Light color for text */
+}
+
+/* Calendar dark mode */
+body[data-bs-theme='dark'] .calendar {
+    background-color: #2c2c2c;
+    color: #e9ecef;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Quick Links in dark mode */
+body[data-bs-theme='dark'] .quick-link {
+    background-color: #2c2c2c;
+    color: #e9ecef;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+body[data-bs-theme='dark'] .quick-link i {
+    color: #00b4d8;
+}
+
+/* Notifications in dark mode */
+body[data-bs-theme='dark'] .notifications {
+    background-color: #2c2c2c;
+    color: #e9ecef;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+body[data-bs-theme='dark'] .notifications h3 {
+    color: #ffffff;
+}
+
+body[data-bs-theme='dark'] .notifications ul li {
+    color: #e9ecef;
+}
+
+</style>
+<script>
+    function displayWish() {
+        const date = new Date();
+        const hour = date.getHours();
+        let wish = '';
+
+        if (hour >= 0 && hour < 12) {
+            wish = 'Good Morning!';
+        } else if (hour >= 12 && hour < 17) {
+            wish = 'Good Afternoon!';
+        } else if (hour >= 17 && hour < 20) {
+            wish = 'Good Evening!';
+        } else {
+            wish = 'Good Night!';
+        }
+
+        // Display the wish in the HTML element with id="wish"
+        document.getElementById('wish').innerHTML = wish;
+    }
+
+    // Call the displayWish function once the page is fully loaded
+    window.onload = displayWish;
+</script>
+<div class="container-fluid">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <h1><span id="wish"></span> Admin</h1>
+    </div>
+
+    <!-- Cards Container -->
+    <div class="dashboard-container">
+
+         <!-- Student Management Card -->
+         <div class="dashboard-card">
+          <i class="fas fa-user-graduate"></i>
+          <h3>Student Management</h3>
+          <p>View and manage all student details</p>
+          <p class="count">Total Students:- {{stu_count}}</p>
+          <a href="{%url 'adminapp:viewstudent' %}" class="dashboard-link">Go to Students</a>
+      </div>
+
+      <!-- Teacher Management Card -->
+      <div class="dashboard-card">
+          <i class="fas fa-chalkboard-teacher"></i>
+          <h3>Teacher Management</h3>
+          <p>Manage teachers and staff members</p>
+          <p class="count">Total Teachers:- {{teach_count}}</p>
+          <a href="{% url 'adminapp:viewteacher' %}" class="dashboard-link">Go to Teachers</a>
+      </div>
+
+      <!-- Class Management Card -->
+      <div class="dashboard-card">
+          <i class="fas fa-school"></i>
+          <h3>Class Management</h3>
+          <p>Organize and monitor class schedules</p>
+          <p class="count">Total Classes:- {{cls_count}}</p>
+          <a href="{% url 'adminapp:viewclass' %}" class="dashboard-link">Go to Classes</a>
+      </div>
+
+      <!-- Subject Management Card -->
+      <div class="dashboard-card">
+          <i class="fas fa-book"></i>
+          <h3>Subject Management</h3>
+          <p>Track and update subjects</p>
+          <p class="count">Total Subjects:- {{sub_count}}</p>
+          <a href="{% url 'adminapp:viewsubject' %}" class="dashboard-link">Go to Subjects</a>
+      </div>
+
+      <!-- Attendance Management Card -->
+      <div class="dashboard-card">
+          <i class="fas fa-clipboard-list"></i>
+          <h3>Attendance Management</h3>
+          <p>Track attendance of students and staff</p>
+          <p class="count">Total Present student:-{{stu_Attend}}</p>
+          <p class="count">Total Absent Studnet:- {{ab_attend}}</p>
+          <a href="" class="dashboard-link">Go to Attendance</a>
+      </div>
+      <!-- Attendance Management Card -->
+      <div class="dashboard-card">
+          <i class="fas fa-clipboard-list"></i>
+          <h3>Nursery Class</h3>
+          <p>Track attendance of students and staff</p>
+
+          <p class="count">Total Student:-{{nur}}</p>
+          <p class="count">Total Present student:-{{nur_Attend}}</p>
+          <p class="count">Total Absent Studnet:- {{nur_ab}} </p>
+          <a href="{%url 'adminapp:viewstudent' %}" class="dashboard-link">Go to Attendance</a>
+      </div>
+      <div class="dashboard-card">
+          <i class="fas fa-clipboard-list"></i>
+          <h3>Lkg Class</h3>
+          <p>Track attendance of students and staff</p>
+
+          <p class="count">Total Student:-{{lkg}}</p>
+          <p class="count">Total Present student:-{{lkg_Attend}}</p>
+          <p class="count">Total Absent Studnet:- {{lkg_ab}} </p>
+          <a href="{%url 'adminapp:viewstudent' %}" class="dashboard-link">Go to Attendance</a>
+      </div>
+      <div class="dashboard-card">
+          <i class="fas fa-clipboard-list"></i>
+          <h3>Ukg Class</h3>
+          <p>Track attendance of students and staff</p>
+
+          <p class="count">Total Student:-{{ukg}}</p>
+          <p class="count">Total Present student:-{{ukg_Attend}}</p>
+          <p class="count">Total Absent Studnet:- {{ukg_ab}} </p>
+          <a href="{%url 'adminapp:viewstudent' %}" class="dashboard-link">Go to Attendance</a>
+      </div>
+      <div class="dashboard-card">
+          <i class="fas fa-clipboard-list"></i>
+          <h3>1st Class</h3>
+          <p>Track attendance of students and staff</p>
+
+          <p class="count">Total Student:-{{fst}}</p>
+          <p class="count">Total Present student:-{{fst_Attend}}</p>
+          <p class="count">Total Absent Studnet:- {{fst_ab}} </p>
+          <a href="{%url 'adminapp:viewstudent' %}" class="dashboard-link">Go to Attendance</a>
+      </div>
+      <div class="dashboard-card">
+          <i class="fas fa-clipboard-list"></i>
+          <h3>2nd Class</h3>
+          <p>Track attendance of students and staff</p>
+
+          <p class="count">Total Student:-{{scnd}}</p>
+          <p class="count">Total Present student:-{{scnd_Attend}}</p>
+          <p class="count">Total Absent Studnet:- {{scnd_ab}} </p>
+          <a href="{%url 'adminapp:viewstudent' %}" class="dashboard-link">Go to Attendance</a>
+      </div>
+
+      <!-- Timetable Management Card -->
+      <div class="dashboard-card">
+          <i class="fas fa-calendar-alt"></i>
+          <h3>Total Annaouncement</h3>
+          <p>Manage and schedule Announcements</p>
+          <p class="count">Total Announcements:- {{Ann_count}}</p>
+          <a href="{% url 'adminapp:viewnoti' %}" class="dashboard-link">Go to Timetables</a>
+      </div>
+
+      <!-- Library Management Card
+      <div class="dashboard-card">
+          <i class="fas fa-book-reader"></i>
+          <h3>Library Management</h3>
+          <p>Manage books and library members</p>
+          <p class="count">500+ Books</p>
+          <a href="" class="dashboard-link">Go to Library</a>
+      </div>
+
+      Transport Management Card
+      <div class="dashboard-card">
+          <i class="fas fa-bus"></i>
+          <h3>Transport Management</h3>
+          <p>Manage and monitor transport services</p>
+          <p class="count">15 Buses</p>
+          <a href="" class="dashboard-link">Go to Transport</a>
+      </div>
+
+   <--Fee Management Card -->
+      <!-- <div class="dashboard-card">
+          <i class="fas fa-money-check-alt"></i>
+          <h3>Fee Management</h3>
+          <p>Track and manage student fees</p>
+          <p class="count">Current Month</p>
+          <a href="" class="dashboard-link">Go to Fees</a>
+      </div> -->
+
+      <!-- Enquiries Card -->
+      <div class="dashboard-card">
+          <i class="fas fa-chart-bar"></i>
+          <h3>Enquiries</h3>
+          <p>Handle parent and student enquiries</p>
+          <p class="count">{{enq}}</p>
+          <a href="{% url 'adminapp:viewenq' %}" class="dashboard-link">Go to Enquiries</a>
+      </div>
+
+  
+    </div>
+
+    <!-- New Structures Below -->
+
+    <!-- Announcements Section -->
+    <div class="row">
+     <div class="col-sm-6">
+      <div class="announcements h-100">
+      <h3>Latest Announcements</h3>
+      <marquee behavior="" direction="up">
+       {% for e in Ann  %}
+       <p>{{e.text}}</p>
+       {% endfor %}       
+      </marquee>
+      <a href="" class="dashboard-link">View All Announcements</a>
+  </div>
+     </div>
+
+   <div class="col-sm-6">
+     <!-- Recent Activity Log -->
+     <!-- <div class="recent-activity">
+
+      <h3>Recent Activity</h3>
+      <ul>
+         <marquee behavior="" direction="up">
+          <p>New student enrolled: <strong>John Doe</strong> - Sept 15, 2024 </p>
+          <p>Exam schedule updated for Class 10 - Sept 14, 2024</p>
+          <li>Teacher <strong>Ms. Smith</strong> added a new assignment for Class 12 - Sept 13, 2024</li>
+         </marquee>
+      </ul>
+      <a href="" class="dashboard-link">View All Activities</a>
+  </div> -->
+    <!-- Notifications Section -->
+  <div class="notifications h-100">
+    <h3>Notifications</h3>
+    <ul>
+        <marquee behavior="" direction="up">
+          <li>New fees payment received from <strong>Jane Doe</strong></li>
+        <li>Class 8 performance report available</li>
+        <li>New enquiry from <strong>Parent: Mr. John</strong></li>
+        </marquee>
+    </ul>
+</div>
+   </div>
+    </div>
+    <!-- <div class="row">
+      <div class="col-sm-6 mx-auto">
+       
+      </div>
+    </div> -->
+
+    <!-- Calendar Integration -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="calendar mt-5">
+                <h3 style="margin-top: 50px;" class="text-center">Upcoming Events</h3>
+                <iframe src="https://calendar.google.com/calendar/embed?src=your_calendar_id"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links Section -->
+ 
+
+    <!-- Graphical Reports (Charts) -->
+    <div class="chart">
+        <h3>Enrollment Over Time</h3>
+        <canvas id="enrollmentChart"></canvas>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Example chart implementation with Chart.js
+    var ctx = document.getElementById('enrollmentChart').getContext('2d');
+    var enrollmentChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['January', 'February', 'March', 'April', 'May'],
+            datasets: [{
+                label: 'Student Enrollment',
+                data: [120, 150, 180, 130, 160],
+                borderColor: '#007bff',
+                backgroundColor: 'rgba(0,123,255,0.2)',
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+
+{% endblock %}

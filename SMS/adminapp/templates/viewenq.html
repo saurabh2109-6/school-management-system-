@@ -1,0 +1,43 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+
+{% block main %}
+<div class="container-fluid">
+    
+    <div class="row">
+        <div class="col-sm-12 text-center">
+            
+        <h2 style="color:blue;text-align:center;">Enquires</h2>
+        <br/><br/>
+        <table class="table table-bordered">
+            <tr class="">
+                <th>Id</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Address</th>
+                <th>Contact</th>
+                <th>Email Id</th>
+                <th>EnquiryText</th>
+                <th>EnquiryDate</th>
+                <th>Action</th>
+            </tr>
+            {%for e in enq %}
+            <tr class="">
+                <td>{{e.id}}</td>
+                <td>{{e.name}}</td>
+                <td>{{e.gender}}</td>
+                <td>{{e.address}}</td>
+                <td>{{e.contact}}</td>
+                <td>{{e.emailadd}}</td>
+                <td>{{e.enquirytext}}</td>
+                <td>{{e.enquirydate}}</td>
+                <td>
+                    <a href="{% url 'adminapp:delenq' id=e.id %}" class="btn btn-danger btn-sm  ">Delete</a>
+                </td>
+               
+            </tr>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

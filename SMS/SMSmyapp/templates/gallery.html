@@ -1,0 +1,127 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block main %}
+<style>
+    /* Title styling */
+    .fs-0 {
+        font-size: 70px;
+        font-weight: 800;
+        color: #CF593B;
+        border-left: 8px solid #CF593B;
+        margin-bottom: 20px;
+    }
+
+    @media only screen and (max-width: 600px) {
+        .fs-0 {
+            font-size: 40px;
+        }
+    }
+
+    .fa-regular {
+        padding-right: 10px;
+        color: #CF593B;
+        font-size: 25px;
+    }
+
+    /* Video iframe styling */
+    .video-container {
+        position: relative;
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        border-radius: 20px;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .video-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .video-container:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .video-container::before {
+        content: '';
+        display: block;
+        padding-top: 56.25%; /* 16:9 aspect ratio */
+    }
+
+    .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Text styling below the video */
+    .video-description {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 18px;
+        color: #666;
+        font-weight: 500;
+    }
+
+    .video-description span {
+        color: #CF593B;
+        font-weight: 700;
+    }
+    a{
+        text-decoration: none;
+    }
+
+    /* Button styling */
+    .btn-watch-more {
+        display: block;
+        text-align: center;
+        margin: 30px auto;
+        padding: 10px 20px;
+        background-color: #CF593B;
+        color: #fff;
+        border: none;
+        font-size: 18px;
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-watch-more:hover {
+        background-color: #FFD700;
+        color: #000;
+    }
+
+</style>
+
+<div class="container">
+    <div class="row mt-5">
+        <div class="col-sm-12">
+            <h1 class="fs-0 fn-sen ps-5" data-aos="fade-right" data-aos-offset="500" data-aos-delay="400"
+                data-aos-duration="600">VIDEO <span style="color: #000;">GALLERY</span></h1>
+        </div>
+        <div class="col-sm-10 mt-5 mx-auto">
+            <div class="video-container">
+                <iframe title="Seth Anandram Jaipuria School, Sadhu Campus Barabanki Launch" src="https://www.youtube.com/embed/M1156iKJgNo?feature=oembed"
+                    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <div class="video-description mt-4">
+                Enjoy our video presentation of <span>Seth Anandram Jaipuria School</span> Barabanki Launch Event.
+            </div>
+        </div>
+    </div>
+
+    <!-- Optional call-to-action button -->
+    <div class="row">
+        <div class="col-sm-12">
+            <a href="https://www.youtube.com/channel/UCmXqfBSrCANb8OyMGmy1N0w?source_ve_path=MzcyMjA" class="btn-watch-more" target="_blank">Watch More Videos</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

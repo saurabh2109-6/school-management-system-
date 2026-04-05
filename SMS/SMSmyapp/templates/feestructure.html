@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block main %}
+<style>
+    .fs-0 {
+        font-size: 70px;
+        font-weight: 800;
+        color: #CF593B;
+        border-left: 8px solid #CF593B;
+    }
+
+    @media only screen and (max-width:600px) {
+        .fs-0 {
+            font-size: 40px;
+        }
+    }
+
+    .fa-regular {
+        padding-right: 10px;
+        color: #CF593B;
+        font-size: 25px;
+    }
+</style>
+<div class="container">
+    <div class="row  mt-5">
+        <div class="col-sm-12">
+            <h1 class="fs-0 fn-sen ps-5" data-aos="fade-right" data-aos-offset="500" data-aos-delay="400"
+                data-aos-duration="600">FEE <span class="text-dark">STRUCTURE</span> </h1>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-3 mx-auto">
+            <img src="{% static 'images/fee.jpg'%}" class="img-fluid mt-5 rounded-image shadow shadow-lg" alt="ajay Chaudhary" data-aos="zoom-in" data-aos-offset="500"  data-aos-delay="400" data-aos-duration="800">
+            <a href="https://jaipuriaschoolssadhucampusbbk.com/wp-content/uploads/2024/05/Fee-structure-.pdf" target="_blank" class="btn btn-danger w-100 h-50  fs-4 fn-sen mt-4">Download Fee Structure</a>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

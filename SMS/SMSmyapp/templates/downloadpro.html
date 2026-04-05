@@ -1,0 +1,96 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block main %}
+
+<style>
+    .fs-0 {
+        font-size: 70px;
+        font-weight: 800;
+        color: #CF593B;
+        border-left: 8px solid #CF593B;
+    }
+
+    @media only screen and (max-width:600px) {
+        .fs-0 {
+            font-size: 40px;
+        }
+    }
+
+    .download-card {
+        background: white;
+        border-radius: 20px;
+        border: 1px solid rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+    }
+
+    .download-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+    }
+
+    .btn-download {
+        background: var(--primary-color);
+        color: white;
+        border-radius: 12px;
+        padding: 15px 40px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-download:hover {
+        background: #b54a2e;
+        color: white;
+        transform: scale(1.05);
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row mt-5">
+        <div class="col-sm-8 offset-sm-2 text-center">
+            <h1 class="fs-0 fn-sen d-inline-block ps-4 mb-5" data-aos="fade-down">
+                DOWNLOADS
+            </h1>
+            
+            <div class="download-card p-5 shadow-sm mt-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="mb-4">
+                    <i class="fa-solid fa-file-pdf fs-1" style="color: #ff4d4d; font-size: 5rem;"></i>
+                </div>
+                <h2 class="fn-sen fw-bold mb-3">School Prospectus 2024-25</h2>
+                <p class="text-muted fs-5 mb-5 px-lg-5">
+                    Discover our academic philosophy, state-of-the-art infrastructure, and the vibrant life at Seth Anandram Jaipuria School. Download our comprehensive prospectus to learn more about joining our community.
+                </p>
+                <a href="{% static 'images/admission.pdf' %}" download class="btn-download shadow">
+                    DOWNLOAD PROSPECTUS <i class="fa-solid fa-download ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 pt-lg-5 text-center">
+        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="p-4">
+                <i class="fa-solid fa-graduation-cap fs-2 mb-3 text-primary"></i>
+                <h5 class="fn-sen fw-bold">Admission Details</h5>
+                <p class="small text-muted">Complete guide to the admission process and requirements.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+            <div class="p-4">
+                <i class="fa-solid fa-list-check fs-2 mb-3 text-success"></i>
+                <h5 class="fn-sen fw-bold">Curriculum Overview</h5>
+                <p class="small text-muted">Detailed insights into our academic approach and subjects.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="500">
+            <div class="p-4">
+                <i class="fa-solid fa-images fs-2 mb-3 text-info"></i>
+                <h5 class="fn-sen fw-bold">Campus Life</h5>
+                <p class="small text-muted">A glimpse into our facilities and extra-curricular activities.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

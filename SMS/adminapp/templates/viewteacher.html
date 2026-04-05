@@ -1,0 +1,71 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+
+{% block main %}
+<div class="content">
+  <!-- Dashboard Cards -->
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-12">
+        <h1 class="text-center mb-4">View Teacher</h1>
+        <div class="table-responsive">
+          <table class="table mt-5 text-center table-bordered table-hover fs-5 align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Father's Name</th>
+                <th>Mother's Name</th>
+                <th>Gender</th>
+                <th>Date Of Birth</th>
+                <th>Contact Number</th>
+                <th>Email Address</th>
+                <th>Name of Class</th>
+                <th>Address</th>
+                <th>Salary</th>
+                <th>Qualification</th>
+                <th>Picture</th>
+                <th>Password</th>
+                <th>Created Date</th>
+                <th>Delete</th>
+                <th>Edit</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in vt %}
+              <tr>
+                <td>{{ a.id }}</td>
+                <td>{{ a.name }}</td>
+                <td>{{ a.fname }}</td>
+                <td>{{ a.mname }}</td>
+                <td>{{ a.gender }}</td>
+                <td>{{ a.dob }}</td>
+                <td>{{ a.contactno }}</td>
+                <td>{{ a.emailadd }}</td>
+                <td>{{ a.tclass }}</td>
+                <td>{{ a.address }}</td>
+                <td>{{ a.salary }}</td>
+                <td>{{ a.qualification }}</td>
+                <td><img src="{{a.pic.url}}" alt="pic" height="100" width="100"></td>
+                <td>{{ a.password }}</td>
+                <td>{{ a.created_date }}</td>
+                <td>
+                  <a href="{% url 'adminapp:delteacher' id=a.id %}" class="btn btn-danger btn-sm">
+                    <i class="fas fa-trash-alt">Delete</i>
+                  </a>
+                </td>
+                <td>
+                  <a href="{% url 'adminapp:editteacher' id=a.id %}" class="btn btn-success btn-sm">
+                    <i class="fas fa-edit">Edit</i>
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

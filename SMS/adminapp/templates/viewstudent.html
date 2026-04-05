@@ -1,0 +1,108 @@
+{% extends 'layoutt.html' %}
+{% load static %}
+
+{% block main %}
+<style>
+    /* Button hover effects */
+    .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+        border-color: #bd2130;
+        box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+        border-color: #1e7e34;
+        box-shadow: 0 5px 15px rgba(33, 136, 56, 0.4);
+    }
+
+    .filter-form {
+        margin-bottom: 20px;
+    }
+
+</style>
+
+<div class="content">
+    <!-- Dashboard Cards -->
+    <div class="container-fluid">
+        <div class="row">
+            <h1 class="text-center">View Students</h1>
+            <div class="col-sm-12">
+                <!-- Filter Form -->
+                <form method="GET" class="filter-form d-flex justify-content-center mb-4">
+                    <select name="sclass" class="form-select w-25">
+                        <option value="" {% if not sel_class %}selected{% endif %}>All Classes</option>
+                        {% for c in class_list %}
+                            <option value="{{ c.class_name }}" {% if sel_class ==   c.class_name %}selected{% endif %}>
+                                {{ c.class_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-primary ms-3">Filter</button>
+                </form>
+
+                <!-- Students Table -->
+                <table class="table table-bordered text-center fs-5">
+                    <tr>
+                        <th>Sr No.</th>
+                        <th>Roll No</th>
+                        <th>Student Name</th>
+                        <th>Father's Name</th>
+                        <th>Mother's Name</th>
+                        <th>Gender</th>
+                        <th>Date Of Birth</th>
+                        <th>Contact No</th>
+                        <th>Email Address</th>
+                        <th>Address</th>
+                        <th>Student Class</th>
+                        <th>Paid Fees</th>
+                        <th>Due Fees</th>
+                        <th>Password</th>
+                        <th>Picture</th>
+                        <th>Created Date</th>
+                        <th>Delete</th>
+                        <th>Edit</th>
+                    </tr>
+                    {% for e in st %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ e.rollno }}</td>
+                        <td>{{ e.name }}</td>
+                        <td>{{ e.fname }}</td>
+                        <td>{{ e.ename }}</td>
+                        <td>{{ e.gender }}</td>
+                        <td>{{ e.dob }}</td>
+                        <td>{{ e.contactno }}</td>
+                        <td>{{ e.emailaddress }}</td>
+                        <td>{{ e.address }}</td>
+                        <td>{{ e.sclass }}</td>
+                        <td>{{ e.feepaid }}</td>
+                        <td>{{ e.duefees }}</td>
+                        <td>{{ e.password }}</td>
+                        <td><img src="{{ e.pic.url }}" alt="" height="100" width="100"></td>
+                        <td>{{ e.created_date }}</td>
+                        <td>
+                            <a href="{% url 'adminapp:delstudent' id=e.id %}" class="btn btn-danger"><i class="fa fa-trash fs-5"></i>Delete</a>
+                        </td>
+                        <td>
+                            <a href="{% url 'adminapp:editstudent' id=e.id %}" class="btn btn-success"><i class="fa fa-pen fs-5"></i>Edit</a>
+                        </td>
+                    </tr>
+                    
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
